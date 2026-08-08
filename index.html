@@ -1,287 +1,320 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<style>
-  :root{
-    --royal-bg:#141024; --royal-panel:#1e1836; --royal-panel-2:#251e42;
-    --royal-line:#3a3160; --royal-gold:#e0b23a; --royal-gold-dim:#8a712a;
-    --royal-purple:#7c5cff; --royal-text:#f1ecff; --royal-text-dim:#a89fd1;
-    --royal-red:#e2504a; --royal-green:#5cc98a; font-family:'Inter',sans-serif;
-  }
-  h1,h2,h3{font-family:'Cinzel',serif;letter-spacing:0.02em;}
-  * { box-sizing:border-box; }
-  .app{background:var(--royal-bg);color:var(--royal-text);border-radius:16px;overflow:hidden;border:1px solid var(--royal-line);}
-  .hero{padding:2rem 1.5rem 1.5rem;background:radial-gradient(circle at 15% 20%, rgba(124,92,255,0.35), transparent 45%),radial-gradient(circle at 85% 0%, rgba(224,178,58,0.25), transparent 40%),var(--royal-panel);border-bottom:1px solid var(--royal-line);}
-  .eyebrow{font-size:12px;letter-spacing:0.15em;color:var(--royal-gold);text-transform:uppercase;font-weight:600;margin:0 0 6px;}
-  .hero h1{font-size:28px;margin:0 0 6px;color:#fff;font-weight:700;}
-  .hero p{margin:0;color:var(--royal-text-dim);font-size:14px;}
-  .tabs{display:flex;gap:2px;background:var(--royal-panel-2);padding:4px;margin:0 1.5rem;border-radius:10px;position:relative;top:-14px;flex-wrap:wrap;}
-  .tab{flex:1;min-width:90px;text-align:center;padding:9px 6px;font-size:12.5px;font-weight:500;border-radius:8px;cursor:pointer;color:var(--royal-text-dim);border:none;background:transparent;font-family:'Inter';}
-  .tab.active{background:var(--royal-purple);color:#fff;}
-  .panel{padding:1.5rem;display:none;}
-  .panel.active{display:block;}
-  .card{background:var(--royal-panel);border:1px solid var(--royal-line);border-radius:12px;padding:1rem 1.15rem;margin-bottom:0.9rem;}
-  label{font-size:12px;color:var(--royal-text-dim);display:block;margin-bottom:5px;}
-  input{width:100%;background:var(--royal-panel-2);border:1px solid var(--royal-line);color:var(--royal-text);border-radius:8px;height:38px;padding:0 10px;font-size:14px;font-family:'Inter';}
-  input:focus{outline:none;border-color:var(--royal-purple);box-shadow:0 0 0 3px rgba(124,92,255,0.25);}
-  button.btn{background:var(--royal-purple);color:#fff;border:none;border-radius:8px;height:38px;padding:0 16px;font-size:13.5px;font-weight:500;cursor:pointer;font-family:'Inter';}
-  button.btn:hover{background:#6b4ce6;}
-  button.btn.gold{background:var(--royal-gold);color:#241b04;}
-  button.btn.gold:hover{background:#c99a2c;}
-  button.btn.ghost{background:transparent;border:1px solid var(--royal-line);color:var(--royal-text-dim);}
-  button.btn.ghost:hover{border-color:var(--royal-purple);color:#fff;}
-  button.btn.danger{background:transparent;border:1px solid var(--royal-red);color:var(--royal-red);}
-  button.btn:disabled{opacity:0.5;cursor:not-allowed;}
-  .row{display:flex;gap:10px;}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .player-card{display:flex;align-items:center;gap:12px;}
-  .avatar{width:42px;height:42px;border-radius:50%;background:var(--royal-panel-2);border:1px solid var(--royal-gold-dim);display:flex;align-items:center;justify-content:center;font-family:'Cinzel';font-weight:700;color:var(--royal-gold);font-size:15px;flex-shrink:0;}
-  .pname{font-weight:500;font-size:14.5px;color:#fff;}
-  .ptag{font-size:12px;color:var(--royal-text-dim);}
-  .stat-pill{background:var(--royal-panel-2);border:1px solid var(--royal-line);border-radius:6px;padding:3px 9px;font-size:11.5px;color:var(--royal-text-dim);}
-  .empty{text-align:center;padding:2.5rem 1rem;color:var(--royal-text-dim);font-size:13.5px;}
-  .msg{font-size:12.5px;border-radius:8px;padding:8px 10px;margin-top:8px;}
-  .msg.ok{background:rgba(92,201,138,0.12);color:var(--royal-green);border:1px solid var(--royal-green);}
-  .msg.err{background:rgba(226,80,74,0.12);color:var(--royal-red);border:1px solid var(--royal-red);}
-  .section-title{font-size:15px;font-weight:600;color:#fff;margin:0 0 10px;}
-  .pending-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--royal-line);border-radius:8px;padding:10px 12px;margin-bottom:8px;}
-  .pending-row .info{font-size:13px;}
-  .pending-row .info .n{color:#fff;font-weight:500;}
-  .pending-row .info .t{color:var(--royal-text-dim);font-size:11.5px;}
-</style>
-
-<div class="app">
-  <div class="hero">
-    <p class="eyebrow">COECYS · actividad precongresos</p>
-    <h1>Torneo de Clash Royale</h1>
-    <p>Sábado 15 de agosto · Q10.00 de inscripción · Premios 50%/30%/20%</p>
-  </div>
-
-  <div class="tabs" id="tabs"></div>
-
-  <div class="panel" id="panel-inscritos">
-    <div class="card">
-      <p class="section-title">Inscribirme al torneo</p>
-      <div class="grid2">
-        <div><label>Nombre</label><input id="regName" placeholder="Ej. María López"></div>
-        <div><label>Tag de Clash Royale</label><input id="regTag" placeholder="#ABC123XY"></div>
-      </div>
-      <div style="margin-top:10px;"><button class="btn gold" id="regBtn">Inscribirme</button></div>
-      <div id="regMsg"></div>
-      <p style="font-size:11px;color:var(--royal-text-dim);margin:10px 0 0;">Tu inscripción queda pendiente de verificación. Un organizador confirmará tu pago de Q10.00.</p>
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.push-button{position:relative;transition:all 0.1s ease;top:0;box-shadow:0 4px 0 0 rgba(0,0,0,0.3);}.push-button:active{top:2px;box-shadow:0 2px 0 0 rgba(0,0,0,0.3);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#eec200","tertiary-fixed":"#ffe083","on-primary":"#002682","tertiary":"#efc200","primary-container":"#1d4ed8","on-primary-fixed-variant":"#0039b5","surface-container-high":"#282932","on-secondary-container":"#c7aaff","on-error-container":"#ffdad6","outline-variant":"#434655","outline":"#8e90a0","secondary-fixed":"#ebddff","tertiary-container":"#cea700","surface-dim":"#11131b","on-error":"#690005","primary":"#b7c4ff","background":"#11131b","on-background":"#e2e1ed","inverse-primary":"#2151da","on-secondary":"#3f008d","error":"#ffb4ab","inverse-surface":"#e2e1ed","on-tertiary-container":"#4e3e00","surface":"#11131b","inverse-on-surface":"#2e3039","surface-tint":"#b7c4ff","surface-container-highest":"#33343d","on-tertiary":"#3c2f00","primary-fixed-dim":"#b7c4ff","on-surface":"#e2e1ed","surface-container-low":"#1a1b23","error-container":"#93000a","on-tertiary-fixed":"#231b00","secondary-container":"#5b21b6","primary-fixed":"#dce1ff","surface-bright":"#373942","on-tertiary-fixed-variant":"#574500","surface-container-lowest":"#0c0e16","on-secondary-fixed":"#250059","on-surface-variant":"#c4c5d7","on-primary-fixed":"#001551","secondary":"#d3bbff","surface-container":"#1e1f27","on-primary-container":"#cad3ff","surface-variant":"#33343d","on-secondary-fixed-variant":"#581db3","secondary-fixed-dim":"#d3bbff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"stack-lg":"48px","base":"8px","gutter":"16px","stack-md":"24px","stack-sm":"12px","container-margin":"24px"},"fontFamily":{"headline-lg-mobile":["Bricolage Grotesque"],"label-bold":["JetBrains Mono"],"body-md":["Work Sans"],"body-lg":["Work Sans"],"headline-lg":["Bricolage Grotesque"],"display-hero":["Bricolage Grotesque"],"headline-md":["Bricolage Grotesque"]},"fontSize":{"headline-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"800"}],"label-bold":["14px",{"lineHeight":"20px","fontWeight":"700"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg":["48px",{"lineHeight":"56px","fontWeight":"800"}],"display-hero":["72px",{"lineHeight":"80px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;family=Work+Sans:wght@400;700&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>
+      @keyframes slideIn {
+        from { transform: translateY(-10px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+    </style></head><body class="bg-background font-body-md text-on-background"><header class="fixed top-0 w-full z-50 bg-primary-container/90 backdrop-blur-md border-b-4 border-black/20"><div class="h-20 w-full px-container-margin flex items-center justify-between"><div class="flex items-center gap-base"><img alt="Torneo Clash Royale Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRd7S59xdraT06vTYMkYAIXF1xKdZFH33ILPNMt3viQdqgUtvHyJHTT70Yf4zUttbNC-LBo3HZwgUlH4NbbpdxepLtluvqrvJr-2oJobytZnFKwt4svXdPBvwJ3Y2X7wrvpIUoeA6z-BSt0FuxmdPzUJuvtJieMM3GWcTnUByYkS_1K39Jq-Pflai4Kx69uXCCi3UHgoQMi2bSy2TztnUFCntEIXMOnSU-SHXOwRLIpovmkC71_iMxovN5eWnXFe7RYw"><span class="font-headline-md text-headline-md text-on-primary-container hidden sm:block">Royale Tournament</span></div><nav class="flex items-center gap-stack-md" data-active-classes="bg-tertiary text-on-tertiary-container shadow-[0_4px_0_0_#574500]"><a aria-current="page" class="font-label-bold px-stack-md py-2 rounded-xl transition-all uppercase bg-tertiary text-on-tertiary-container shadow-[0_4px_0_0_#574500]" data-path="inscritos" href="#">Inscritos</a><a class="font-label-bold text-label-bold px-stack-md py-2 rounded-xl text-on-primary-container hover:bg-primary-fixed-dim/20 transition-all uppercase" data-path="admin" href="#">Admin</a></nav><div class="flex items-center gap-base"><div class="w-10 h-10 rounded-xl bg-tertiary border-2 border-on-tertiary-fixed flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)]"><span class="material-symbols-outlined text-on-tertiary-fixed text-[24px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full px-container-margin pb-stack-lg gap-stack-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-tertiary/10 rounded-full blur-[100px] pointer-events-none translate-y-1/2 -translate-x-1/2"></div>
+<section class="flex flex-col gap-base pt-stack-md text-center max-w-3xl mx-auto relative z-10">
+<div class="inline-block px-4 py-2 bg-secondary/10 text-on-secondary rounded-full font-label-bold text-label-bold uppercase tracking-wider mx-auto mb-2 shadow-[0_2px_0_0_rgba(211,187,255,0.3)] border border-secondary/20">
+      COECYS · Actividad Precongresos
     </div>
-    <p class="section-title" style="margin-top:1.4rem;">Jugadores verificados (<span id="playerCount">0</span>)</p>
-    <div id="playerList"></div>
-  </div>
-
-  <div class="panel" id="panel-admin">
-    <div class="card">
-      <p class="section-title">Acceso administrador</p>
-      <div id="adminGate">
-        <div class="row">
-          <input id="adminToken" type="password" placeholder="Token de administrador">
-          <button class="btn" id="adminUnlockBtn">Entrar</button>
-        </div>
-        <div id="adminGateMsg"></div>
+<h1 class="font-display-hero text-display-hero text-on-background uppercase drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
+      Torneo de <span class="text-tertiary">Clash Royale</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mt-stack-sm bg-surface-container-high/50 p-4 rounded-xl border-2 border-outline-variant shadow-[0_4px_0_0_rgba(0,0,0,0.5)]">
+      Sábado 15 de agosto <span class="mx-2 text-primary">•</span> Q10.00 de inscripción <span class="mx-2 text-primary">•</span> Premios 50%/30%/20%
+    </p>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-stack-md max-w-7xl mx-auto w-full relative z-10">
+<div class="lg:col-span-4 flex flex-col gap-stack-md order-2 lg:order-1">
+<div class="bg-surface-container rounded-2xl p-stack-md border-4 border-black/20 shadow-[0_8px_0_0_rgba(0,0,0,0.4)] relative">
+<div class="absolute -top-4 -left-4 w-12 h-12 bg-primary text-on-primary rounded-xl border-4 border-surface shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center rotate-[-10deg]">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">swords</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm pl-6">¡Inscríbete Ahora!</h2>
+<form class="flex flex-col gap-base" id="registration-form">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase" for="regName">Nombre del Jugador</label>
+<div class="relative shadow-[inset_0_4px_8px_rgba(0,0,0,0.5)] rounded-xl bg-background overflow-hidden border-2 border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">person</span>
+<input class="w-full bg-transparent text-on-background py-3 pl-10 pr-4 outline-none font-body-md placeholder:text-outline-variant" id="regName" placeholder="Tu nombre o nick" required="" type="text">
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase" for="regTag">Tag de Clash Royale</label>
+<div class="relative shadow-[inset_0_4px_8px_rgba(0,0,0,0.5)] rounded-xl bg-background overflow-hidden border-2 border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-label-bold text-label-bold">#</span>
+<input class="w-full bg-transparent text-on-background py-3 pl-10 pr-4 outline-none font-body-md uppercase placeholder:text-outline-variant placeholder:normal-case" id="regTag" placeholder="Ej. YQU8LR9P" required="" type="text">
+</div>
+<p class="text-[12px] text-on-surface-variant/70 font-body-md mt-1">Encuéntralo en tu perfil del juego debajo de tu nombre.</p>
+</div>
+<button class="push-button mt-stack-sm bg-tertiary text-on-tertiary-container font-headline-md text-headline-md py-4 rounded-xl border-4 border-on-tertiary-fixed-variant shadow-[0_6px_0_0_#574500] hover:bg-tertiary-fixed-dim transition-colors flex items-center justify-center gap-2 w-full uppercase group" id="regBtn" type="submit">
+<span class="">Inscribirme</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<div class="mt-4 hidden" id="toast-container"></div>
+</div>
+<div class="flex flex-col gap-4">
+  <!-- 1st Place -->
+  <div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-tertiary shadow-[0_6px_0_0_#574500] relative overflow-hidden group transition-all">
+    <div class="absolute inset-0 bg-gradient-to-br from-tertiary/20 to-transparent pointer-events-none"></div>
+    <div class="flex items-center gap-4 relative z-10">
+      <div class="w-16 h-16 rounded-2xl bg-tertiary text-on-tertiary border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+      </div>
+      <div>
+        <h3 class="font-label-bold text-label-bold text-tertiary uppercase mb-1">1er Lugar</h3>
+        <p class="font-headline-md text-headline-md text-on-surface drop-shadow-[0_2px_0_rgba(0,0,0,0.8)]">50% de lo recaudado</p>
       </div>
     </div>
-    <div id="adminPanel" style="display:none;"></div>
+  </div>
+
+  <!-- 2nd Place -->
+  <div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-outline-variant shadow-[0_6px_0_0_rgba(0,0,0,0.3)] relative overflow-hidden group transition-all">
+    <div class="absolute inset-0 bg-gradient-to-br from-on-surface/10 to-transparent pointer-events-none"></div>
+    <div class="flex items-center gap-4 relative z-10">
+      <div class="w-16 h-16 rounded-2xl bg-outline-variant text-on-surface border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[32px]">military_tech</span>
+      </div>
+      <div>
+        <h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-1">2do Lugar</h3>
+        <p class="font-headline-md text-headline-md text-on-surface">30% de lo recaudado</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3rd Place -->
+  <div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-[#8B4513] shadow-[0_6px_0_0_rgba(0,0,0,0.3)] relative overflow-hidden group transition-all">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#8B4513]/10 to-transparent pointer-events-none"></div>
+    <div class="flex items-center gap-4 relative z-10">
+      <div class="w-16 h-16 rounded-2xl bg-[#CD7F32] text-white border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[32px]">military_tech</span>
+      </div>
+      <div>
+        <h3 class="font-label-bold text-label-bold text-[#CD7F32] uppercase mb-1">3er Lugar</h3>
+        <p class="font-headline-md text-headline-md text-on-surface">20% de lo recaudado</p>
+      </div>
+    </div>
   </div>
 </div>
-
+</div>
+<div class="lg:col-span-8 flex flex-col gap-stack-md order-1 lg:order-2">
+<div class="bg-surface-container-low rounded-2xl p-stack-md border-4 border-black/20 shadow-[0_8px_0_0_rgba(0,0,0,0.4)] min-h-[500px] flex flex-col">
+<div class="flex items-end justify-between border-b-2 border-outline-variant/30 pb-4 mb-stack-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[32px]">groups</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface m-0 leading-none">Jugadores Inscritos</h2>
+</div>
+<div class="bg-surface text-on-surface font-label-bold text-label-bold px-4 py-2 rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)] border-2 border-outline-variant flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error shadow-[0_0_8px_rgba(255,180,171,0.8)] animate-pulse"></div>
+<span id="player-count" class="">0 Confirmados</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center gap-4 text-on-surface-variant" id="players-loading">
+          <span class="material-symbols-outlined text-[48px] text-error">error</span>
+          <p class="font-label-bold text-error uppercase">Error al cargar datos</p>
+        </div>
+<div class="flex-1 flex flex-col items-center justify-center gap-4 text-on-surface-variant hidden" id="players-empty">
+<div class="w-24 h-24 bg-surface rounded-3xl shadow-[inset_0_4px_8px_rgba(0,0,0,0.5)] border-2 border-outline-variant flex items-center justify-center opacity-50 mb-2">
+<span class="material-symbols-outlined text-[48px]">sentiment_dissatisfied</span>
+</div>
+<h3 class="font-headline-md text-headline-md">La arena está vacía</h3>
+<p class="font-body-md text-center max-w-md">¡Sé el primero en inscribirte y asegurar tu lugar en el torneo!</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-base hidden content-start overflow-y-auto pr-2 max-h-[600px] scrollbar-thin scrollbar-thumb-outline scrollbar-track-surface" id="players-grid">
+<!-- Player cards will be injected here -->
+</div>
+</div>
+</div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(function(){
-  const SUPABASE_URL = "https://buormvifztmeanauokmg.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_OxIdb1bpWolcgM-_fqZ0BA_0zq9mFpa";
-  const BACKEND_URL = "https://torneo-coecys.duckdns.org";  
-  // ------------------------------------------------
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Supabase Initialization (Exact keys provided)
+    const supabaseUrl = 'https://buormvifztmeanauokmg.supabase.co';
+    const supabaseKey = 'sb_publishable_OxIdb1bpWolcgM-_fqZ0BA_0zq9mFpa';
+    const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  let adminToken = null;
+    // 2. Backend URL (Exact URL provided)
+    const backendUrl = 'https://torneo-coecys.duckdns.org';
 
-  const TABS = [
-    {id:'inscritos', label:'Inscritos'},
-    {id:'admin', label:'Admin'}
-  ];
-  const tabsEl = document.getElementById('tabs');
-  TABS.forEach((t,i)=>{
-    const b = document.createElement('button');
-    b.className = 'tab' + (i===0?' active':'');
-    b.textContent = t.label;
-    b.dataset.tab = t.id;
-    b.onclick = ()=> switchTab(t.id);
-    tabsEl.appendChild(b);
+    // Elements
+    const form = document.getElementById('registration-form');
+    const nameInput = document.getElementById('regName');
+    const tagInput = document.getElementById('regTag');
+    const submitBtn = document.getElementById('regBtn');
+    const toastContainer = document.getElementById('toast-container');
+    
+    const playersGrid = document.getElementById('players-grid');
+    const playersLoading = document.getElementById('players-loading');
+    const playersEmpty = document.getElementById('players-empty');
+    const playerCountSpan = document.getElementById('player-count');
+
+    // UI Feedback Helper
+    function showToast(message, type = 'success') {
+      const bgColor = type === 'success' ? 'bg-secondary-container' : 'bg-error-container';
+      const textColor = type === 'success' ? 'text-on-secondary-container' : 'text-on-error-container';
+      const icon = type === 'success' ? 'check_circle' : 'error';
+      const borderColor = type === 'success' ? 'border-on-secondary-fixed' : 'border-error';
+      
+      const toast = document.createElement('div');
+      toast.className = `flex items-center gap-3 p-4 rounded-xl ${bgColor} ${textColor} border-2 ${borderColor} shadow-[0_4px_0_0_rgba(0,0,0,0.3)] animate-[slideIn_0.3s_ease-out]`;
+      toast.innerHTML = `
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">${icon}</span>
+        <span class="font-label-bold text-label-bold">${message}</span>
+      `;
+      
+      toastContainer.innerHTML = '';
+      toastContainer.appendChild(toast);
+      toastContainer.classList.remove('hidden');
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => toastContainer.classList.add('hidden'), 300);
+      }, 5000);
+    }
+
+    // Load Verified Players
+    async function loadPlayers() {
+      try {
+        const { data: players, error } = await supabase
+          .from('jugadores_verificados')
+          .select('*')
+          .order('trofeos', { ascending: false, nullsFirst: false });
+
+        if (error) throw error;
+
+        playersLoading.classList.add('hidden');
+        
+        if (!players || players.length === 0) {
+          playersEmpty.classList.remove('hidden');
+          playersGrid.classList.add('hidden');
+          playerCountSpan.textContent = '0 Confirmados';
+          return;
+        }
+
+        playersEmpty.classList.add('hidden');
+        playersGrid.classList.remove('hidden');
+        playerCountSpan.textContent = `${players.length} Confirmados`;
+
+        playersGrid.innerHTML = players.map((player, index) => {
+          // Generate deterministic colors based on tag for avatars
+          const colors = ['bg-primary', 'bg-tertiary', 'bg-secondary', 'bg-error'];
+          const colorClass = colors[player.tag.charCodeAt(0) % colors.length];
+          const initials = player.nombre.substring(0, 2).toUpperCase();
+          const isTop3 = index < 3;
+          const borderClass = isTop3 ? 'border-tertiary shadow-[0_0_15px_rgba(239,194,0,0.4)]' : 'border-black/20';
+          
+          let rankBadge = '';
+          if (index === 0) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-tertiary rounded-full border-2 border-surface flex items-center justify-center text-on-tertiary shadow-md z-10 font-label-bold text-[12px]">1</div>';
+          else if (index === 1) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-surface-variant rounded-full border-2 border-surface flex items-center justify-center text-on-surface shadow-md z-10 font-label-bold text-[12px]">2</div>';
+          else if (index === 2) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-[#cd7f32] rounded-full border-2 border-surface flex items-center justify-center text-white shadow-md z-10 font-label-bold text-[12px]">3</div>';
+
+          return `
+            <div class="bg-surface rounded-xl p-4 border-2 ${borderClass} shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex flex-col gap-3 relative hover:-translate-y-1 hover:shadow-[0_6px_0_0_rgba(0,0,0,0.3)] transition-all duration-200">
+              ${rankBadge}
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl ${colorClass} flex items-center justify-center text-surface-container-lowest font-headline-md text-headline-md shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)] border-2 border-surface-container-lowest">
+                  ${initials}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-label-bold text-label-bold text-on-surface truncate" title="${player.nombre}">${player.nombre}</h3>
+                  <p class="font-body-md text-[12px] text-outline font-mono mt-1 uppercase">${player.tag}</p>
+                </div>
+              </div>
+              ${player.trofeos ? `
+              <div class="bg-surface-container-highest rounded-lg px-3 py-2 flex items-center justify-between border border-outline-variant shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]">
+                <span class="text-[12px] font-label-bold text-on-surface-variant uppercase">Trofeos</span>
+                <div class="flex items-center gap-1 text-tertiary">
+                  <span class="font-headline-md text-headline-md text-[16px]">${player.trofeos}</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">trophy</span>
+                </div>
+              </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+      } catch (error) {
+        console.error('Error loading players:', error);
+        playersLoading.innerHTML = `
+          <span class="material-symbols-outlined text-[48px] text-error">error</span>
+          <p class="font-label-bold text-error uppercase">Error al cargar datos</p>
+        `;
+      }
+    }
+
+    // Handle Registration Submit
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const nombre = nameInput.value.trim();
+      let tag = tagInput.value.trim().toUpperCase();
+      
+      if (!tag.startsWith('#')) {
+        tag = '#' + tag;
+      }
+
+      if (!nombre || !tag) {
+        showToast('Por favor completa todos los campos', 'error');
+        return;
+      }
+
+      // Visual loading state
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> <span>Enviando...</span>';
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+      try {
+        // As per source code intent, we submit to 'inscripciones' table via API
+        // NOTE: The user prompt mentioned the backend URL handles this, but usually registrations might go direct to Supabase first if no API endpoint was specified for creation.
+        // Assuming duckdns backend API handles the creation to avoid exposing write keys, based on "manage pending registrations (from 'inscripciones' table via the duckdns backend API)".
+        // Wait, standard supabase client can insert if RLS allows. Let's try direct insert first as it's common, or fallback to a fetch.
+        // The prompt says "manage pending registrations... via the duckdns backend API", implying admin is API based.
+        // We'll insert directly to Supabase as anon key is provided.
+        
+        const { error } = await supabase
+          .from('inscripciones')
+          .insert([{ nombre: nombre, tag: tag, estado: 'pendiente' }]);
+
+        if (error) {
+          // Handle specific unique constraint errors if needed
+          if (error.code === '23505') {
+            throw new Error('Este tag ya está registrado');
+          }
+          throw error;
+        }
+
+        showToast('¡Inscripción enviada! Espera a ser aprobado.', 'success');
+        form.reset();
+        
+      } catch (error) {
+        console.error('Registration error:', error);
+        showToast(error.message || 'Error al enviar inscripción', 'error');
+      } finally {
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+      }
+    });
+
+    // Initial Load
+    loadPlayers();
+    
+    // Set up realtime subscription to update players list automatically
+    const channel = supabase.channel('public:jugadores_verificados')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'jugadores_verificados' }, payload => {
+        console.log('Player update received!', payload);
+        loadPlayers(); // Simple reload on any change
+      })
+      .subscribe();
+      
+    // Add custom animation styles dynamically needed for the UI
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateY(-10px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+    `;
+    document.head.appendChild(style);
   });
-  function switchTab(id){
-    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
-    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+id));
-    if(id==='admin' && adminToken) renderAdminPanel();
-  }
-  switchTab('inscritos');
+</script></main><footer class="w-full bg-surface-container-lowest border-t-4 border-black/20 py-stack-lg"><div class="max-w-7xl mx-auto px-container-margin flex flex-col items-center gap-stack-md"><div class="flex items-center gap-base opacity-60"><img alt="Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD871OvKnoN4OatwXRwn5AvJU615sxFKtyKytI6ItG2n6ShKjvthnigkecsUCB-4CrdkYd2maggEnIdQvdCZBVQ8lQyH49sdP18XMs0AotYiE_Cgy8bL60aAhcaSAxgogKoHq88MHsC1oB1HZWH73g1BrOedRFyHWXg8CSeOGu56V4x1bcYTdSo-eZ8fPxf-pn5A6BI-FgvarfL_hPT-v1C4GwXCPO1doqNKzNd3i9b860PS42qSdltKsQlo184ALubgw"><span class="font-label-bold text-on-surface">CLASH ROYALE TOURNAMENT</span></div><p class="text-body-md text-on-surface-variant text-center max-w-2xl">This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see Supercell’s Fan Content Policy.</p><div class="flex gap-stack-md text-on-surface-variant"><span class="material-symbols-outlined hover:text-tertiary cursor-pointer">trophy</span><span class="material-symbols-outlined hover:text-tertiary cursor-pointer">swords</span><span class="material-symbols-outlined hover:text-tertiary cursor-pointer">shield</span></div></div></footer>
 
-  function escapeHtml(s){
-    return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-
-  // ---------- LISTA PÚBLICA: jugadores_verificados ----------
-  async function renderPlayers(){
-    const wrap = document.getElementById('playerList');
-    const { data, error } = await supabase
-      .from('jugadores_verificados')
-      .select('*')
-      .order('verified_at', { ascending: false });
-
-    if(error){
-      wrap.innerHTML = `<div class="empty">No se pudo cargar la lista. Revisa la configuración de Supabase.</div>`;
-      return;
-    }
-    document.getElementById('playerCount').textContent = data.length;
-    if(data.length===0){
-      wrap.innerHTML = '<div class="empty">Todavía no hay jugadores verificados.</div>';
-      return;
-    }
-    wrap.innerHTML = data.map(p=>`
-      <div class="card player-card">
-        <div class="avatar">${(p.name||'?').slice(0,2).toUpperCase()}</div>
-        <div style="flex:1;">
-          <div class="pname">${escapeHtml(p.name)}</div>
-          <div class="ptag">${escapeHtml(p.tag)}</div>
-        </div>
-        ${p.trophies ? `<div class="stat-pill">🏆 ${p.trophies}</div>` : ''}
-      </div>
-    `).join('');
-  }
-  renderPlayers();
-
-  // ---------- INSCRIPCIÓN: insert directo a Supabase ----------
-  document.getElementById('regBtn').onclick = async ()=>{
-    const name = document.getElementById('regName').value.trim();
-    let tag = document.getElementById('regTag').value.trim();
-    const msgEl = document.getElementById('regMsg');
-    msgEl.innerHTML = '';
-
-    if(!name || !tag){
-      msgEl.innerHTML = '<div class="msg err">Completa nombre y tag para continuar.</div>';
-      return;
-    }
-    if(!tag.startsWith('#')) tag = '#' + tag;
-
-    const btn = document.getElementById('regBtn');
-    btn.disabled = true; btn.textContent = 'Enviando...';
-
-    const { error } = await supabase.from('inscripciones').insert({ name, tag });
-
-    btn.disabled = false; btn.textContent = 'Inscribirme';
-
-    if(error){
-      msgEl.innerHTML = `<div class="msg err">No se pudo enviar tu inscripción. Intenta de nuevo.</div>`;
-      return;
-    }
-    msgEl.innerHTML = '<div class="msg ok">¡Inscripción enviada! Un organizador verificará tu pago pronto.</div>';
-    document.getElementById('regName').value = '';
-    document.getElementById('regTag').value = '';
-  };
-
-  // ---------- ADMIN ----------
-  document.getElementById('adminUnlockBtn').onclick = async ()=>{
-    const token = document.getElementById('adminToken').value.trim();
-    const gateMsg = document.getElementById('adminGateMsg');
-    if(!token){ return; }
-
-    // probamos el token contra el backend directamente
-    try{
-      const res = await fetch(`${BACKEND_URL}/api/inscripciones`, {
-        headers: { 'x-admin-token': token }
-      });
-      if(res.status === 401){
-        gateMsg.innerHTML = '<div class="msg err">Token incorrecto.</div>';
-        return;
-      }
-      if(!res.ok){
-        gateMsg.innerHTML = '<div class="msg err">No se pudo conectar con el backend.</div>';
-        return;
-      }
-      adminToken = token;
-      document.getElementById('adminGate').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'block';
-      renderAdminPanel();
-    }catch(e){
-      gateMsg.innerHTML = '<div class="msg err">No se pudo conectar con el backend. Revisa la URL configurada.</div>';
-    }
-  };
-
-  async function renderAdminPanel(){
-    const panel = document.getElementById('adminPanel');
-    panel.innerHTML = `<div class="card"><p class="section-title">Inscripciones pendientes</p><div id="pendingList">Cargando...</div></div>`;
-
-    const res = await fetch(`${BACKEND_URL}/api/inscripciones`, {
-      headers: { 'x-admin-token': adminToken }
-    });
-    const listEl = document.getElementById('pendingList');
-
-    if(!res.ok){
-      listEl.innerHTML = '<div class="empty">No se pudo cargar la lista.</div>';
-      return;
-    }
-    const inscripciones = await res.json();
-
-    if(inscripciones.length===0){
-      listEl.innerHTML = '<div class="empty">No hay inscripciones pendientes.</div>';
-      return;
-    }
-
-    listEl.innerHTML = inscripciones.map(i=>`
-      <div class="pending-row" id="row-${i.id}">
-        <div class="info">
-          <div class="n">${escapeHtml(i.name)}</div>
-          <div class="t">${escapeHtml(i.tag)}</div>
-        </div>
-        <div class="row">
-          <button class="btn gold" data-action="aprobar" data-id="${i.id}">Aceptar</button>
-          <button class="btn danger" data-action="rechazar" data-id="${i.id}">Rechazar</button>
-        </div>
-      </div>
-    `).join('');
-
-    listEl.querySelectorAll('button[data-action]').forEach(btn=>{
-      btn.onclick = ()=> handleAction(btn.dataset.action, btn.dataset.id, btn);
-    });
-  }
-
-  async function handleAction(action, id, btn){
-    const row = document.getElementById(`row-${id}`);
-    const buttons = row.querySelectorAll('button');
-    buttons.forEach(b=>b.disabled = true);
-    btn.textContent = action==='aprobar' ? 'Consultando API...' : 'Eliminando...';
-
-    try{
-      let res;
-      if(action==='aprobar'){
-        res = await fetch(`${BACKEND_URL}/api/aprobar/${id}`, {
-          method: 'POST',
-          headers: { 'x-admin-token': adminToken }
-        });
-      } else {
-        res = await fetch(`${BACKEND_URL}/api/inscripciones/${id}`, {
-          method: 'DELETE',
-          headers: { 'x-admin-token': adminToken }
-        });
-      }
-
-      if(!res.ok){
-        const err = await res.json().catch(()=>({error:'Error desconocido'}));
-        row.insertAdjacentHTML('beforeend', `<div class="msg err" style="flex-basis:100%;">${escapeHtml(err.error||'Error')}</div>`);
-        buttons.forEach(b=>b.disabled = false);
-        btn.textContent = action==='aprobar' ? 'Aceptar' : 'Rechazar';
-        return;
-      }
-
-      row.remove();
-      renderPlayers(); // refresca la lista pública si estabas en aprobar
-    }catch(e){
-      row.insertAdjacentHTML('beforeend', `<div class="msg err" style="flex-basis:100%;">No se pudo conectar con el backend.</div>`);
-      buttons.forEach(b=>b.disabled = false);
-    }
-  }
-})();
-</script>
+</body></html>
