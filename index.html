@@ -1,28 +1,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root{
-    --royal-bg:#141024;
-    --royal-panel:#1e1836;
-    --royal-panel-2:#251e42;
-    --royal-line:#3a3160;
-    --royal-gold:#e0b23a;
-    --royal-gold-dim:#8a712a;
-    --royal-purple:#7c5cff;
-    --royal-text:#f1ecff;
-    --royal-text-dim:#a89fd1;
-    --royal-red:#e2504a;
-    --royal-green:#5cc98a;
-    font-family:'Inter',sans-serif;
+    --royal-bg:#141024; --royal-panel:#1e1836; --royal-panel-2:#251e42;
+    --royal-line:#3a3160; --royal-gold:#e0b23a; --royal-gold-dim:#8a712a;
+    --royal-purple:#7c5cff; --royal-text:#f1ecff; --royal-text-dim:#a89fd1;
+    --royal-red:#e2504a; --royal-green:#5cc98a; font-family:'Inter',sans-serif;
   }
-  h1,h2,h3,.display{font-family:'Cinzel',serif;letter-spacing:0.02em;}
+  h1,h2,h3{font-family:'Cinzel',serif;letter-spacing:0.02em;}
   * { box-sizing:border-box; }
   .app{background:var(--royal-bg);color:var(--royal-text);border-radius:16px;overflow:hidden;border:1px solid var(--royal-line);}
-  .hero{padding:2rem 1.5rem 1.5rem;background:
-      radial-gradient(circle at 15% 20%, rgba(124,92,255,0.35), transparent 45%),
-      radial-gradient(circle at 85% 0%, rgba(224,178,58,0.25), transparent 40%),
-      var(--royal-panel);
-    border-bottom:1px solid var(--royal-line); position:relative;}
+  .hero{padding:2rem 1.5rem 1.5rem;background:radial-gradient(circle at 15% 20%, rgba(124,92,255,0.35), transparent 45%),radial-gradient(circle at 85% 0%, rgba(224,178,58,0.25), transparent 40%),var(--royal-panel);border-bottom:1px solid var(--royal-line);}
   .eyebrow{font-size:12px;letter-spacing:0.15em;color:var(--royal-gold);text-transform:uppercase;font-weight:600;margin:0 0 6px;}
   .hero h1{font-size:28px;margin:0 0 6px;color:#fff;font-weight:700;}
   .hero p{margin:0;color:var(--royal-text-dim);font-size:14px;}
@@ -33,8 +22,8 @@
   .panel.active{display:block;}
   .card{background:var(--royal-panel);border:1px solid var(--royal-line);border-radius:12px;padding:1rem 1.15rem;margin-bottom:0.9rem;}
   label{font-size:12px;color:var(--royal-text-dim);display:block;margin-bottom:5px;}
-  input,select{width:100%;background:var(--royal-panel-2);border:1px solid var(--royal-line);color:var(--royal-text);border-radius:8px;height:38px;padding:0 10px;font-size:14px;font-family:'Inter';}
-  input:focus,select:focus{outline:none;border-color:var(--royal-purple);box-shadow:0 0 0 3px rgba(124,92,255,0.25);}
+  input{width:100%;background:var(--royal-panel-2);border:1px solid var(--royal-line);color:var(--royal-text);border-radius:8px;height:38px;padding:0 10px;font-size:14px;font-family:'Inter';}
+  input:focus{outline:none;border-color:var(--royal-purple);box-shadow:0 0 0 3px rgba(124,92,255,0.25);}
   button.btn{background:var(--royal-purple);color:#fff;border:none;border-radius:8px;height:38px;padding:0 16px;font-size:13.5px;font-weight:500;cursor:pointer;font-family:'Inter';}
   button.btn:hover{background:#6b4ce6;}
   button.btn.gold{background:var(--royal-gold);color:#241b04;}
@@ -42,6 +31,7 @@
   button.btn.ghost{background:transparent;border:1px solid var(--royal-line);color:var(--royal-text-dim);}
   button.btn.ghost:hover{border-color:var(--royal-purple);color:#fff;}
   button.btn.danger{background:transparent;border:1px solid var(--royal-red);color:var(--royal-red);}
+  button.btn:disabled{opacity:0.5;cursor:not-allowed;}
   .row{display:flex;gap:10px;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .player-card{display:flex;align-items:center;gap:12px;}
@@ -49,39 +39,22 @@
   .pname{font-weight:500;font-size:14.5px;color:#fff;}
   .ptag{font-size:12px;color:var(--royal-text-dim);}
   .stat-pill{background:var(--royal-panel-2);border:1px solid var(--royal-line);border-radius:6px;padding:3px 9px;font-size:11.5px;color:var(--royal-text-dim);}
-  .empty{text-align:center;padding:2.5rem 1rem;color:var(--royal-text-dim);}
-  .empty i{font-size:28px;color:var(--royal-gold-dim);display:block;margin-bottom:10px;}
-  .bracket-round{margin-bottom:1.4rem;}
-  .round-title{font-size:12px;color:var(--royal-gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-weight:600;}
-  .match{background:var(--royal-panel);border:1px solid var(--royal-line);border-radius:10px;overflow:hidden;margin-bottom:8px;}
-  .match-slot{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-size:13.5px;border-bottom:1px solid var(--royal-line);}
-  .match-slot:last-child{border-bottom:none;}
-  .match-slot.winner{background:rgba(224,178,58,0.12);}
-  .match-slot.winner .slot-name{color:var(--royal-gold);font-weight:600;}
-  .slot-name{color:var(--royal-text);}
-  .slot-name.tbd{color:var(--royal-text-dim);font-style:italic;}
-  .live-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(226,80,74,0.15);color:var(--royal-red);border:1px solid var(--royal-red);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--royal-red);}
-  .twitch-wrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--royal-line);}
-  .twitch-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
-  .predict-btn{flex:1;background:var(--royal-panel-2);border:1px solid var(--royal-line);border-radius:10px;padding:12px;cursor:pointer;text-align:center;color:var(--royal-text);}
-  .predict-btn:hover{border-color:var(--royal-purple);}
-  .predict-btn.chosen{border-color:var(--royal-gold);background:rgba(224,178,58,0.1);}
-  .predict-btn .pct{font-family:'Cinzel';font-weight:700;font-size:20px;color:var(--royal-gold);margin-top:4px;}
-  .bar-bg{height:6px;background:var(--royal-panel-2);border-radius:4px;overflow:hidden;margin-top:8px;}
-  .bar-fill{height:100%;background:var(--royal-gold);}
+  .empty{text-align:center;padding:2.5rem 1rem;color:var(--royal-text-dim);font-size:13.5px;}
   .msg{font-size:12.5px;border-radius:8px;padding:8px 10px;margin-top:8px;}
   .msg.ok{background:rgba(92,201,138,0.12);color:var(--royal-green);border:1px solid var(--royal-green);}
   .msg.err{background:rgba(226,80,74,0.12);color:var(--royal-red);border:1px solid var(--royal-red);}
-  .footer-note{font-size:11.5px;color:var(--royal-text-dim);text-align:center;padding:10px 0 2px;}
   .section-title{font-size:15px;font-weight:600;color:#fff;margin:0 0 10px;}
+  .pending-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--royal-line);border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+  .pending-row .info{font-size:13px;}
+  .pending-row .info .n{color:#fff;font-weight:500;}
+  .pending-row .info .t{color:var(--royal-text-dim);font-size:11.5px;}
 </style>
 
 <div class="app">
   <div class="hero">
     <p class="eyebrow">COECYS · actividad precongresos</p>
     <h1>Torneo de Clash Royale</h1>
-    <p id="heroSub">Sábado 15 de agosto · Q10.00 de inscripción · Premios 50/30/20</p>
+    <p>Sábado 15 de agosto · Q10.00 de inscripción · Premios 50%/30%/20%</p>
   </div>
 
   <div class="tabs" id="tabs"></div>
@@ -90,22 +63,15 @@
     <div class="card">
       <p class="section-title">Inscribirme al torneo</p>
       <div class="grid2">
-        <div><label>Nombre completo</label><input id="regName" placeholder="Ej. María López"></div>
+        <div><label>Nombre</label><input id="regName" placeholder="Ej. María López"></div>
         <div><label>Tag de Clash Royale</label><input id="regTag" placeholder="#ABC123XY"></div>
       </div>
       <div style="margin-top:10px;"><button class="btn gold" id="regBtn">Inscribirme</button></div>
       <div id="regMsg"></div>
+      <p style="font-size:11px;color:var(--royal-text-dim);margin:10px 0 0;">Tu inscripción queda pendiente de verificación. Un organizador confirmará tu pago de Q10.00.</p>
     </div>
-    <p class="section-title" style="margin-top:1.4rem;">Jugadores inscritos (<span id="playerCount">0</span>)</p>
+    <p class="section-title" style="margin-top:1.4rem;">Jugadores verificados (<span id="playerCount">0</span>)</p>
     <div id="playerList"></div>
-  </div>
-
-  <div class="panel" id="panel-bracket">
-    <div id="bracketView"></div>
-  </div>
-
-  <div class="panel" id="panel-vivo">
-    <div id="liveView"></div>
   </div>
 
   <div class="panel" id="panel-admin">
@@ -113,28 +79,29 @@
       <p class="section-title">Acceso administrador</p>
       <div id="adminGate">
         <div class="row">
-          <input id="adminPass" type="password" placeholder="Contraseña de administrador">
+          <input id="adminToken" type="password" placeholder="Token de administrador">
           <button class="btn" id="adminUnlockBtn">Entrar</button>
         </div>
-        <p style="font-size:11.5px;color:var(--royal-text-dim);margin-top:8px;">Panel para uso interno del equipo organizador. No es una protección fuerte, solo evita ediciones accidentales.</p>
+        <div id="adminGateMsg"></div>
       </div>
     </div>
     <div id="adminPanel" style="display:none;"></div>
   </div>
-
-  <p class="footer-note">Datos compartidos en vivo entre todos los visitantes de esta página</p>
 </div>
 
 <script>
 (function(){
-  const API_BASE_PLACEHOLDER = "https://TU-BACKEND.example.com"; // <-- reemplaza con la URL real de tu backend
-  const ADMIN_PASSWORD = "coecys2026"; // <-- cámbiala antes de publicar
+  const SUPABASE_URL = "https://buormvifztmeanauokmg.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_OxIdb1bpWolcgM-_fqZ0BA_0zq9mFpa";
+  const BACKEND_URL = "https://torneo-coecys.duckdns.org";  
+  // ------------------------------------------------
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  let adminToken = null;
 
   const TABS = [
-    {id:'inscritos', label:'Inscritos', icon:'ti-users'},
-    {id:'bracket', label:'Bracket', icon:'ti-sitemap'},
-    {id:'vivo', label:'En vivo', icon:'ti-broadcast'},
-    {id:'admin', label:'Admin', icon:'ti-lock'}
+    {id:'inscritos', label:'Inscritos'},
+    {id:'admin', label:'Admin'}
   ];
   const tabsEl = document.getElementById('tabs');
   TABS.forEach((t,i)=>{
@@ -148,311 +115,173 @@
   function switchTab(id){
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
     document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+id));
-    if(id==='bracket') renderBracket();
-    if(id==='vivo') renderLive();
-    if(id==='admin') renderAdmin();
+    if(id==='admin' && adminToken) renderAdminPanel();
   }
   switchTab('inscritos');
 
-  // ---------- storage helpers ----------
-  async function getShared(key, fallback){
-    try{
-      const r = await window.storage.get(key, true);
-      return r ? JSON.parse(r.value) : fallback;
-    }catch(e){ return fallback; }
-  }
-  async function setShared(key, value){
-    try{ await window.storage.set(key, JSON.stringify(value), true); }catch(e){ console.error(e); }
+  function escapeHtml(s){
+    return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  // ---------- INSCRIPCIÓN ----------
-  async function loadPlayers(){ return await getShared('players', []); }
-  async function savePlayers(list){ await setShared('players', list); }
-
+  // ---------- LISTA PÚBLICA: jugadores_verificados ----------
   async function renderPlayers(){
-    const players = await loadPlayers();
-    document.getElementById('playerCount').textContent = players.length;
     const wrap = document.getElementById('playerList');
-    if(players.length===0){
-      wrap.innerHTML = '<div class="empty"><i class="ti ti-swords"></i>Todavía no hay jugadores inscritos.</div>';
+    const { data, error } = await supabase
+      .from('jugadores_verificados')
+      .select('*')
+      .order('verified_at', { ascending: false });
+
+    if(error){
+      wrap.innerHTML = `<div class="empty">No se pudo cargar la lista. Revisa la configuración de Supabase.</div>`;
       return;
     }
-    wrap.innerHTML = players.map(p=>`
+    document.getElementById('playerCount').textContent = data.length;
+    if(data.length===0){
+      wrap.innerHTML = '<div class="empty">Todavía no hay jugadores verificados.</div>';
+      return;
+    }
+    wrap.innerHTML = data.map(p=>`
       <div class="card player-card">
         <div class="avatar">${(p.name||'?').slice(0,2).toUpperCase()}</div>
         <div style="flex:1;">
           <div class="pname">${escapeHtml(p.name)}</div>
           <div class="ptag">${escapeHtml(p.tag)}</div>
         </div>
-        ${p.trophies ? `<div class="stat-pill"><i class="ti ti-trophy" style="font-size:13px;vertical-align:-2px;"></i> ${p.trophies}</div>` : ''}
+        ${p.trophies ? `<div class="stat-pill">🏆 ${p.trophies}</div>` : ''}
       </div>
     `).join('');
   }
   renderPlayers();
 
-  function escapeHtml(s){
-    return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-
+  // ---------- INSCRIPCIÓN: insert directo a Supabase ----------
   document.getElementById('regBtn').onclick = async ()=>{
     const name = document.getElementById('regName').value.trim();
     let tag = document.getElementById('regTag').value.trim();
     const msgEl = document.getElementById('regMsg');
     msgEl.innerHTML = '';
+
     if(!name || !tag){
       msgEl.innerHTML = '<div class="msg err">Completa nombre y tag para continuar.</div>';
       return;
     }
     if(!tag.startsWith('#')) tag = '#' + tag;
+
     const btn = document.getElementById('regBtn');
-    btn.textContent = 'Consultando...';
-    btn.disabled = true;
+    btn.disabled = true; btn.textContent = 'Enviando...';
 
-    let trophies = null;
-    try{
-      const res = await fetch(`${API_BASE_PLACEHOLDER}/api/player/${encodeURIComponent(tag.replace('#',''))}`);
-      if(res.ok){
-        const data = await res.json();
-        trophies = data.trophies || null;
-      }
-    }catch(e){ /* backend aún no configurado o no responde, seguimos sin trofeos */ }
+    const { error } = await supabase.from('inscripciones').insert({ name, tag });
 
-    const players = await loadPlayers();
-    if(players.some(p=>p.tag.toLowerCase()===tag.toLowerCase())){
-      msgEl.innerHTML = '<div class="msg err">Ese tag ya está inscrito.</div>';
-      btn.textContent = 'Inscribirme'; btn.disabled=false;
+    btn.disabled = false; btn.textContent = 'Inscribirme';
+
+    if(error){
+      msgEl.innerHTML = `<div class="msg err">No se pudo enviar tu inscripción. Intenta de nuevo.</div>`;
       return;
     }
-    players.push({name, tag, trophies});
-    await savePlayers(players);
-    msgEl.innerHTML = '<div class="msg ok">¡Inscripción registrada con éxito!</div>';
-    document.getElementById('regName').value='';
-    document.getElementById('regTag').value='';
-    btn.textContent = 'Inscribirme'; btn.disabled=false;
-    renderPlayers();
+    msgEl.innerHTML = '<div class="msg ok">¡Inscripción enviada! Un organizador verificará tu pago pronto.</div>';
+    document.getElementById('regName').value = '';
+    document.getElementById('regTag').value = '';
   };
-
-  // ---------- BRACKET ----------
-  async function loadBracket(){ return await getShared('bracket', null); }
-  async function saveBracket(b){ await setShared('bracket', b); }
-
-  async function renderBracket(){
-    const bracket = await loadBracket();
-    const view = document.getElementById('bracketView');
-    if(!bracket || !bracket.rounds || bracket.rounds.length===0){
-      view.innerHTML = '<div class="empty"><i class="ti ti-sitemap"></i>El bracket todavía no se ha armado. El administrador lo publicará antes del torneo.</div>';
-      return;
-    }
-    view.innerHTML = bracket.rounds.map((round, ri)=>`
-      <div class="bracket-round">
-        <div class="round-title">${round.title}</div>
-        ${round.matches.map(m=>`
-          <div class="match">
-            <div class="match-slot ${m.winner==='a'?'winner':''}">
-              <span class="slot-name ${!m.a?'tbd':''}">${m.a || 'Por definir'}</span>
-              ${m.scoreA!==undefined && m.scoreA!==null ? `<span class="stat-pill">${m.scoreA}</span>`:''}
-            </div>
-            <div class="match-slot ${m.winner==='b'?'winner':''}">
-              <span class="slot-name ${!m.b?'tbd':''}">${m.b || 'Por definir'}</span>
-              ${m.scoreB!==undefined && m.scoreB!==null ? `<span class="stat-pill">${m.scoreB}</span>`:''}
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `).join('');
-  }
-
-  // ---------- EN VIVO ----------
-  async function loadLiveConfig(){ return await getShared('liveConfig', {twitchChannel:'', matchLabel:'', live:false, options:['Jugador A','Jugador B']}); }
-  async function saveLiveConfig(c){ await setShared('liveConfig', c); }
-  async function loadVotes(matchKey){ return await getShared('votes:'+matchKey, {}); }
-  async function saveVotes(matchKey, v){ await setShared('votes:'+matchKey, v); }
-  async function myVote(matchKey){ 
-    try{ const r = await window.storage.get('myvote:'+matchKey, false); return r ? r.value : null; }catch(e){ return null; }
-  }
-  async function setMyVote(matchKey, choice){ await window.storage.set('myvote:'+matchKey, choice, false); }
-
-  async function renderLive(){
-    const cfg = await loadLiveConfig();
-    const view = document.getElementById('liveView');
-    const matchKey = cfg.matchLabel || 'match';
-    let html = '';
-
-    if(cfg.live && cfg.twitchChannel){
-      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-        <span class="live-badge"><span class="dot"></span>en vivo</span>
-        <span style="font-size:13px;color:var(--royal-text-dim);">${escapeHtml(cfg.matchLabel||'')}</span>
-      </div>`;
-      html += `<div class="twitch-wrap"><iframe src="https://player.twitch.tv/?channel=${encodeURIComponent(cfg.twitchChannel)}&parent=${window.location.hostname||'localhost'}&muted=false" allowfullscreen></iframe></div>`;
-    } else {
-      html += '<div class="empty"><i class="ti ti-broadcast-off"></i>No hay transmisión activa en este momento.</div>';
-    }
-
-    view.innerHTML = html;
-
-    if(cfg.live && cfg.options && cfg.options.length===2){
-      const votes = await loadVotes(matchKey);
-      const chosen = await myVote(matchKey);
-      const a = cfg.options[0], b = cfg.options[1];
-      const va = votes[a]||0, vb = votes[b]||0, total = va+vb;
-      const pa = total? Math.round(va/total*100):50;
-      const pb = 100-pa;
-
-      const predictWrap = document.createElement('div');
-      predictWrap.className = 'card';
-      predictWrap.innerHTML = `
-        <p class="section-title">¿Quién gana este enfrentamiento?</p>
-        <div class="row">
-          <div class="predict-btn ${chosen===a?'chosen':''}" id="voteA">
-            <div>${escapeHtml(a)}</div>
-            <div class="pct">${pa}%</div>
-          </div>
-          <div class="predict-btn ${chosen===b?'chosen':''}" id="voteB">
-            <div>${escapeHtml(b)}</div>
-            <div class="pct">${pb}%</div>
-          </div>
-        </div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${pa}%;"></div></div>
-        <p style="font-size:11.5px;color:var(--royal-text-dim);margin:8px 0 0;">${total} predicción${total===1?'':'es'} en total</p>
-      `;
-      view.appendChild(predictWrap);
-
-      document.getElementById('voteA').onclick = ()=>castVote(matchKey, a, chosen);
-      document.getElementById('voteB').onclick = ()=>castVote(matchKey, b, chosen);
-    }
-  }
-
-  async function castVote(matchKey, choice, prevChoice){
-    if(prevChoice===choice) return;
-    const votes = await loadVotes(matchKey);
-    if(prevChoice){ votes[prevChoice] = Math.max(0,(votes[prevChoice]||0)-1); }
-    votes[choice] = (votes[choice]||0)+1;
-    await saveVotes(matchKey, votes);
-    await setMyVote(matchKey, choice);
-    renderLive();
-  }
 
   // ---------- ADMIN ----------
-  document.getElementById('adminUnlockBtn').onclick = ()=>{
-    const val = document.getElementById('adminPass').value;
-    if(val === ADMIN_PASSWORD){
-      document.getElementById('adminGate').style.display='none';
-      document.getElementById('adminPanel').style.display='block';
-      renderAdmin();
-    } else {
-      document.getElementById('adminPass').style.borderColor = 'var(--royal-red)';
+  document.getElementById('adminUnlockBtn').onclick = async ()=>{
+    const token = document.getElementById('adminToken').value.trim();
+    const gateMsg = document.getElementById('adminGateMsg');
+    if(!token){ return; }
+
+    // probamos el token contra el backend directamente
+    try{
+      const res = await fetch(`${BACKEND_URL}/api/inscripciones`, {
+        headers: { 'x-admin-token': token }
+      });
+      if(res.status === 401){
+        gateMsg.innerHTML = '<div class="msg err">Token incorrecto.</div>';
+        return;
+      }
+      if(!res.ok){
+        gateMsg.innerHTML = '<div class="msg err">No se pudo conectar con el backend.</div>';
+        return;
+      }
+      adminToken = token;
+      document.getElementById('adminGate').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      renderAdminPanel();
+    }catch(e){
+      gateMsg.innerHTML = '<div class="msg err">No se pudo conectar con el backend. Revisa la URL configurada.</div>';
     }
   };
 
-  async function renderAdmin(){
+  async function renderAdminPanel(){
     const panel = document.getElementById('adminPanel');
-    if(panel.style.display==='none') return;
-    const players = await loadPlayers();
-    const bracket = await loadBracket();
-    const cfg = await loadLiveConfig();
+    panel.innerHTML = `<div class="card"><p class="section-title">Inscripciones pendientes</p><div id="pendingList">Cargando...</div></div>`;
 
-    panel.innerHTML = `
-      <div class="card">
-        <p class="section-title">Generar bracket</p>
-        <p style="font-size:12.5px;color:var(--royal-text-dim);margin:0 0 10px;">Usa los ${players.length} jugadores inscritos para armar la primera ronda automáticamente.</p>
-        <button class="btn gold" id="genBracketBtn">Generar bracket desde inscritos</button>
-        <div id="genMsg"></div>
-      </div>
+    const res = await fetch(`${BACKEND_URL}/api/inscripciones`, {
+      headers: { 'x-admin-token': adminToken }
+    });
+    const listEl = document.getElementById('pendingList');
 
-      <div class="card">
-        <p class="section-title">Avanzar resultados</p>
-        <div id="matchEditor"></div>
-      </div>
+    if(!res.ok){
+      listEl.innerHTML = '<div class="empty">No se pudo cargar la lista.</div>';
+      return;
+    }
+    const inscripciones = await res.json();
 
-      <div class="card">
-        <p class="section-title">Transmisión en vivo</p>
-        <label>Canal de Twitch</label>
-        <input id="cfgChannel" value="${escapeHtml(cfg.twitchChannel)}" placeholder="nombre_del_canal">
-        <label style="margin-top:8px;">Etiqueta del enfrentamiento actual</label>
-        <input id="cfgLabel" value="${escapeHtml(cfg.matchLabel)}" placeholder="Cuartos de final: María vs Juan">
-        <div class="grid2" style="margin-top:8px;">
-          <div><label>Opción A (predicción)</label><input id="cfgOptA" value="${escapeHtml(cfg.options[0])}"></div>
-          <div><label>Opción B (predicción)</label><input id="cfgOptB" value="${escapeHtml(cfg.options[1])}"></div>
-        </div>
-        <div class="row" style="margin-top:10px;">
-          <button class="btn ${cfg.live?'danger':'gold'}" id="toggleLiveBtn">${cfg.live?'Marcar como finalizada':'Marcar como en vivo'}</button>
-          <button class="btn ghost" id="saveLiveCfgBtn">Guardar cambios</button>
-        </div>
-        <div id="liveMsg"></div>
-      </div>
-    `;
-
-    document.getElementById('genBracketBtn').onclick = async ()=>{
-      if(players.length < 2){
-        document.getElementById('genMsg').innerHTML = '<div class="msg err">Necesitas al menos 2 jugadores inscritos.</div>';
-        return;
-      }
-      const names = players.map(p=>p.name);
-      // orden aleatorio simple
-      for(let i=names.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [names[i],names[j]]=[names[j],names[i]]; }
-      const matches = [];
-      for(let i=0;i<names.length;i+=2){
-        matches.push({a:names[i], b:names[i+1]||null, winner:null, scoreA:null, scoreB:null});
-      }
-      const newBracket = {rounds:[{title:'Ronda 1', matches}]};
-      await saveBracket(newBracket);
-      document.getElementById('genMsg').innerHTML = '<div class="msg ok">Bracket generado.</div>';
-      renderAdmin();
-    };
-
-    // editor de resultados: mostramos la última ronda con partidos pendientes
-    const editorEl = document.getElementById('matchEditor');
-    if(!bracket || !bracket.rounds.length){
-      editorEl.innerHTML = '<p style="font-size:12.5px;color:var(--royal-text-dim);">Genera un bracket primero.</p>';
-    } else {
-      const lastRound = bracket.rounds[bracket.rounds.length-1];
-      editorEl.innerHTML = lastRound.matches.map((m, mi)=>`
-        <div style="border:1px solid var(--royal-line);border-radius:8px;padding:10px;margin-bottom:8px;">
-          <p style="font-size:12.5px;margin:0 0 8px;color:var(--royal-text-dim);">${m.a||'?'} vs ${m.b||'?'}</p>
-          <div class="row">
-            <button class="btn ${m.winner==='a'?'gold':'ghost'}" data-mi="${mi}" data-w="a">Gana ${m.a||'A'}</button>
-            <button class="btn ${m.winner==='b'?'gold':'ghost'}" data-mi="${mi}" data-w="b">Gana ${m.b||'B'}</button>
-          </div>
-        </div>
-      `).join('') + `<button class="btn" id="nextRoundBtn" style="margin-top:6px;">Crear siguiente ronda con ganadores</button>`;
-
-      editorEl.querySelectorAll('button[data-mi]').forEach(btn=>{
-        btn.onclick = async ()=>{
-          const mi = +btn.dataset.mi, w = btn.dataset.w;
-          lastRound.matches[mi].winner = w;
-          await saveBracket(bracket);
-          renderAdmin();
-        };
-      });
-      const nextBtn = document.getElementById('nextRoundBtn');
-      if(nextBtn) nextBtn.onclick = async ()=>{
-        const winners = lastRound.matches.map(m=> m.winner==='a'?m.a : m.winner==='b'?m.b : null);
-        if(winners.some(w=>!w)){
-          alert('Define el ganador de todos los partidos antes de avanzar de ronda.');
-          return;
-        }
-        const matches = [];
-        for(let i=0;i<winners.length;i+=2){
-          matches.push({a:winners[i], b:winners[i+1]||null, winner:null, scoreA:null, scoreB:null});
-        }
-        bracket.rounds.push({title:`Ronda ${bracket.rounds.length+1}`, matches});
-        await saveBracket(bracket);
-        renderAdmin();
-      };
+    if(inscripciones.length===0){
+      listEl.innerHTML = '<div class="empty">No hay inscripciones pendientes.</div>';
+      return;
     }
 
-    document.getElementById('toggleLiveBtn').onclick = async ()=>{
-      cfg.live = !cfg.live;
-      await saveLiveConfig(cfg);
-      renderAdmin();
-    };
-    document.getElementById('saveLiveCfgBtn').onclick = async ()=>{
-      cfg.twitchChannel = document.getElementById('cfgChannel').value.trim();
-      cfg.matchLabel = document.getElementById('cfgLabel').value.trim();
-      cfg.options = [document.getElementById('cfgOptA').value.trim()||'Jugador A', document.getElementById('cfgOptB').value.trim()||'Jugador B'];
-      await saveLiveConfig(cfg);
-      document.getElementById('liveMsg').innerHTML = '<div class="msg ok">Configuración guardada.</div>';
-    };
+    listEl.innerHTML = inscripciones.map(i=>`
+      <div class="pending-row" id="row-${i.id}">
+        <div class="info">
+          <div class="n">${escapeHtml(i.name)}</div>
+          <div class="t">${escapeHtml(i.tag)}</div>
+        </div>
+        <div class="row">
+          <button class="btn gold" data-action="aprobar" data-id="${i.id}">Aceptar</button>
+          <button class="btn danger" data-action="rechazar" data-id="${i.id}">Rechazar</button>
+        </div>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('button[data-action]').forEach(btn=>{
+      btn.onclick = ()=> handleAction(btn.dataset.action, btn.dataset.id, btn);
+    });
+  }
+
+  async function handleAction(action, id, btn){
+    const row = document.getElementById(`row-${id}`);
+    const buttons = row.querySelectorAll('button');
+    buttons.forEach(b=>b.disabled = true);
+    btn.textContent = action==='aprobar' ? 'Consultando API...' : 'Eliminando...';
+
+    try{
+      let res;
+      if(action==='aprobar'){
+        res = await fetch(`${BACKEND_URL}/api/aprobar/${id}`, {
+          method: 'POST',
+          headers: { 'x-admin-token': adminToken }
+        });
+      } else {
+        res = await fetch(`${BACKEND_URL}/api/inscripciones/${id}`, {
+          method: 'DELETE',
+          headers: { 'x-admin-token': adminToken }
+        });
+      }
+
+      if(!res.ok){
+        const err = await res.json().catch(()=>({error:'Error desconocido'}));
+        row.insertAdjacentHTML('beforeend', `<div class="msg err" style="flex-basis:100%;">${escapeHtml(err.error||'Error')}</div>`);
+        buttons.forEach(b=>b.disabled = false);
+        btn.textContent = action==='aprobar' ? 'Aceptar' : 'Rechazar';
+        return;
+      }
+
+      row.remove();
+      renderPlayers(); // refresca la lista pública si estabas en aprobar
+    }catch(e){
+      row.insertAdjacentHTML('beforeend', `<div class="msg err" style="flex-basis:100%;">No se pudo conectar con el backend.</div>`);
+      buttons.forEach(b=>b.disabled = false);
+    }
   }
 })();
 </script>
