@@ -1,22 +1,59 @@
-<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.push-button{position:relative;transition:all 0.1s ease;top:0;box-shadow:0 4px 0 0 rgba(0,0,0,0.3);}.push-button:active{top:2px;box-shadow:0 2px 0 0 rgba(0,0,0,0.3);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#eec200","tertiary-fixed":"#ffe083","on-primary":"#002682","tertiary":"#efc200","primary-container":"#1d4ed8","on-primary-fixed-variant":"#0039b5","surface-container-high":"#282932","on-secondary-container":"#c7aaff","on-error-container":"#ffdad6","outline-variant":"#434655","outline":"#8e90a0","secondary-fixed":"#ebddff","tertiary-container":"#cea700","surface-dim":"#11131b","on-error":"#690005","primary":"#b7c4ff","background":"#11131b","on-background":"#e2e1ed","inverse-primary":"#2151da","on-secondary":"#3f008d","error":"#ffb4ab","inverse-surface":"#e2e1ed","on-tertiary-container":"#4e3e00","surface":"#11131b","inverse-on-surface":"#2e3039","surface-tint":"#b7c4ff","surface-container-highest":"#33343d","on-tertiary":"#3c2f00","primary-fixed-dim":"#b7c4ff","on-surface":"#e2e1ed","surface-container-low":"#1a1b23","error-container":"#93000a","on-tertiary-fixed":"#231b00","secondary-container":"#5b21b6","primary-fixed":"#dce1ff","surface-bright":"#373942","on-tertiary-fixed-variant":"#574500","surface-container-lowest":"#0c0e16","on-secondary-fixed":"#250059","on-surface-variant":"#c4c5d7","on-primary-fixed":"#001551","secondary":"#d3bbff","surface-container":"#1e1f27","on-primary-container":"#cad3ff","surface-variant":"#33343d","on-secondary-fixed-variant":"#581db3","secondary-fixed-dim":"#d3bbff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"stack-lg":"48px","base":"8px","gutter":"16px","stack-md":"24px","stack-sm":"12px","container-margin":"24px"},"fontFamily":{"headline-lg-mobile":["Bricolage Grotesque"],"label-bold":["JetBrains Mono"],"body-md":["Work Sans"],"body-lg":["Work Sans"],"headline-lg":["Bricolage Grotesque"],"display-hero":["Bricolage Grotesque"],"headline-md":["Bricolage Grotesque"]},"fontSize":{"headline-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"800"}],"label-bold":["14px",{"lineHeight":"20px","fontWeight":"700"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg":["48px",{"lineHeight":"56px","fontWeight":"800"}],"display-hero":["72px",{"lineHeight":"80px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;family=Work+Sans:wght@400;700&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>
-      @keyframes slideIn {
-        from { transform: translateY(-10px); opacity: 0; }
-        to { transform: translateY(0); opacity: 1; }
-      }
-    </style></head><body class="bg-background font-body-md text-on-background"><header class="fixed top-0 w-full z-50 bg-primary-container/90 backdrop-blur-md border-b-4 border-black/20"><div class="h-20 w-full px-container-margin flex items-center justify-between"><div class="flex items-center gap-base"><img alt="Torneo Clash Royale Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRd7S59xdraT06vTYMkYAIXF1xKdZFH33ILPNMt3viQdqgUtvHyJHTT70Yf4zUttbNC-LBo3HZwgUlH4NbbpdxepLtluvqrvJr-2oJobytZnFKwt4svXdPBvwJ3Y2X7wrvpIUoeA6z-BSt0FuxmdPzUJuvtJieMM3GWcTnUByYkS_1K39Jq-Pflai4Kx69uXCCi3UHgoQMi2bSy2TztnUFCntEIXMOnSU-SHXOwRLIpovmkC71_iMxovN5eWnXFe7RYw"><span class="font-headline-md text-headline-md text-on-primary-container hidden sm:block">Royale Tournament</span></div><nav class="flex items-center gap-stack-md" data-active-classes="bg-tertiary text-on-tertiary-container shadow-[0_4px_0_0_#574500]"><a aria-current="page" class="font-label-bold px-stack-md py-2 rounded-xl transition-all uppercase bg-tertiary text-on-tertiary-container shadow-[0_4px_0_0_#574500]" data-path="inscritos" href="#">Inscritos</a><a class="font-label-bold text-label-bold px-stack-md py-2 rounded-xl text-on-primary-container hover:bg-primary-fixed-dim/20 transition-all uppercase" data-path="admin" href="#">Admin</a></nav><div class="flex items-center gap-base"><div class="w-10 h-10 rounded-xl bg-tertiary border-2 border-on-tertiary-fixed flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)]"><span class="material-symbols-outlined text-on-tertiary-fixed text-[24px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full px-container-margin pb-stack-lg gap-stack-lg relative overflow-hidden">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Torneo Clash Royale · COECYS</title>
+<style>
+  @layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}
+  ::-webkit-scrollbar{display:none;}
+  .push-button{position:relative;transition:all 0.1s ease;top:0;box-shadow:0 4px 0 0 rgba(0,0,0,0.3);}
+  .push-button:active{top:2px;box-shadow:0 2px 0 0 rgba(0,0,0,0.3);}
+  @keyframes slideIn { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  /* Router: oculta todas las vistas menos la activa */
+  .view { display: none; }
+  .view.active { display: block; }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#eec200","tertiary-fixed":"#ffe083","on-primary":"#002682","tertiary":"#efc200","primary-container":"#1d4ed8","on-primary-fixed-variant":"#0039b5","surface-container-high":"#282932","on-secondary-container":"#c7aaff","on-error-container":"#ffdad6","outline-variant":"#434655","outline":"#8e90a0","secondary-fixed":"#ebddff","tertiary-container":"#cea700","surface-dim":"#11131b","on-error":"#690005","primary":"#b7c4ff","background":"#11131b","on-background":"#e2e1ed","inverse-primary":"#2151da","on-secondary":"#3f008d","error":"#ffb4ab","inverse-surface":"#e2e1ed","on-tertiary-container":"#4e3e00","surface":"#11131b","inverse-on-surface":"#2e3039","surface-tint":"#b7c4ff","surface-container-highest":"#33343d","on-tertiary":"#3c2f00","primary-fixed-dim":"#b7c4ff","on-surface":"#e2e1ed","surface-container-low":"#1a1b23","error-container":"#93000a","on-tertiary-fixed":"#231b00","secondary-container":"#5b21b6","primary-fixed":"#dce1ff","surface-bright":"#373942","on-tertiary-fixed-variant":"#574500","surface-container-lowest":"#0c0e16","on-secondary-fixed":"#250059","on-surface-variant":"#c4c5d7","on-primary-fixed":"#001551","secondary":"#d3bbff","surface-container":"#1e1f27","on-primary-container":"#cad3ff","surface-variant":"#33343d","on-secondary-fixed-variant":"#581db3","secondary-fixed-dim":"#d3bbff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"stack-lg":"48px","base":"8px","gutter":"16px","stack-md":"24px","stack-sm":"12px","container-margin":"24px"},"fontFamily":{"headline-lg-mobile":["Bricolage Grotesque"],"label-bold":["JetBrains Mono"],"body-md":["Work Sans"],"body-lg":["Work Sans"],"headline-lg":["Bricolage Grotesque"],"display-hero":["Bricolage Grotesque"],"headline-md":["Bricolage Grotesque"]},"fontSize":{"headline-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"800"}],"label-bold":["14px",{"lineHeight":"20px","fontWeight":"700"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg":["48px",{"lineHeight":"56px","fontWeight":"800"}],"display-hero":["72px",{"lineHeight":"80px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Work+Sans:wght@400;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+</head>
+<body class="bg-background font-body-md text-on-background">
+
+<header class="fixed top-0 w-full z-50 bg-primary-container/90 backdrop-blur-md border-b-4 border-black/20">
+  <div class="h-20 w-full px-container-margin flex items-center justify-between">
+    <div class="flex items-center gap-base">
+      <img alt="Torneo Clash Royale Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyEe0IQljHKkmAPi_bgFUyWbRu2S84IAXAxH5GkWcXExeXNt0SsswsXWZuNigAqhWHn-Eb3ggf2SM23x9T0SrOkEQn-kqvqEL7B6jG9lK48WyQrAw7DY98KzdPCCOs4Kd1NCRmDlEBBt1Yv1-7pp9-SXpp8HbOURVs1iRR0cSGwpzD2QAOl-TG6BwVJxxtQuNeCXA0QUXay0MsB7L-gr7ebvPHMesRyygA4zijv9kK0UvkEK7sxNOu"/>
+      <span class="font-headline-md text-headline-md text-on-primary-container hidden sm:block">Royale Tournament</span>
+    </div>
+    <nav class="flex items-center gap-stack-md" id="main-nav">
+      <a class="nav-link font-label-bold text-label-bold px-stack-md py-2 rounded-xl text-on-primary-container hover:bg-primary-fixed-dim/20 transition-all uppercase" data-view="inscritos" href="#inscritos">Inscritos</a>
+      <a class="nav-link font-label-bold text-label-bold px-stack-md py-2 rounded-xl text-on-primary-container hover:bg-primary-fixed-dim/20 transition-all uppercase" data-view="en-vivo" href="#en-vivo">En Vivo</a>
+      <a class="nav-link font-label-bold text-label-bold px-stack-md py-2 rounded-xl text-on-primary-container hover:bg-primary-fixed-dim/20 transition-all uppercase" data-view="votar" href="#votar">Votar</a>
+      <a class="nav-link font-label-bold text-label-bold px-stack-md py-2 rounded-xl text-on-primary-container hover:bg-primary-fixed-dim/20 transition-all uppercase" data-view="admin" href="#admin">Admin</a>
+    </nav>
+    <div class="flex items-center gap-base">
+      <div class="w-10 h-10 rounded-xl bg-tertiary border-2 border-on-tertiary-fixed flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)]">
+        <span class="material-symbols-outlined text-on-tertiary-fixed text-[24px]">person</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="w-full pt-20 bg-background min-h-screen">
+
+<!-- ======================= VIEW: INSCRITOS ======================= -->
+<div class="view" id="view-inscritos" data-view="inscritos">
+<div class="flex flex-col w-full px-container-margin pb-stack-lg gap-stack-lg relative overflow-hidden">
 <div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
 <div class="absolute bottom-0 left-0 w-96 h-96 bg-tertiary/10 rounded-full blur-[100px] pointer-events-none translate-y-1/2 -translate-x-1/2"></div>
 <section class="flex flex-col gap-base pt-stack-md text-center max-w-3xl mx-auto relative z-10">
-<div class="inline-block px-4 py-2 bg-secondary/10 text-on-secondary rounded-full font-label-bold text-label-bold uppercase tracking-wider mx-auto mb-2 shadow-[0_2px_0_0_rgba(211,187,255,0.3)] border border-secondary/20">
-      COECYS · Actividad Precongresos
-    </div>
-<h1 class="font-display-hero text-display-hero text-on-background uppercase drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
-      Torneo de <span class="text-tertiary">Clash Royale</span>
-</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mt-stack-sm bg-surface-container-high/50 p-4 rounded-xl border-2 border-outline-variant shadow-[0_4px_0_0_rgba(0,0,0,0.5)]">
-      Sábado 15 de agosto <span class="mx-2 text-primary">•</span> Q10.00 de inscripción <span class="mx-2 text-primary">•</span> Premios 50%/30%/20%
-    </p>
+<div class="inline-block px-4 py-2 bg-secondary/10 text-on-secondary rounded-full font-label-bold text-label-bold uppercase tracking-wider mx-auto mb-2 shadow-[0_2px_0_0_rgba(211,187,255,0.3)] border border-secondary/20">COECYS · Actividad Precongresos</div>
+<h1 class="font-display-hero text-display-hero text-on-background uppercase drop-shadow-[0_4px_0_rgba(0,0,0,1)]">Torneo de <span class="text-tertiary">Clash Royale</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mt-stack-sm bg-surface-container-high/50 p-4 rounded-xl border-2 border-outline-variant shadow-[0_4px_0_0_rgba(0,0,0,0.5)]">Sábado 15 de agosto <span class="mx-2 text-primary">•</span> Q10.00 de inscripción <span class="mx-2 text-primary">•</span> Premios 50%/30%/20%</p>
 </section>
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-stack-md max-w-7xl mx-auto w-full relative z-10">
 <div class="lg:col-span-4 flex flex-col gap-stack-md order-2 lg:order-1">
@@ -30,84 +67,64 @@
 <label class="font-label-bold text-label-bold text-on-surface-variant uppercase" for="regName">Nombre del Jugador</label>
 <div class="relative shadow-[inset_0_4px_8px_rgba(0,0,0,0.5)] rounded-xl bg-background overflow-hidden border-2 border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/50 transition-all">
 <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">person</span>
-<input class="w-full bg-transparent text-on-background py-3 pl-10 pr-4 outline-none font-body-md placeholder:text-outline-variant" id="regName" placeholder="Tu nombre o nick" required="" type="text">
+<input class="w-full bg-transparent text-on-background py-3 pl-10 pr-4 outline-none font-body-md placeholder:text-outline-variant" id="regName" placeholder="Tu nombre o nick" required="" type="text"/>
 </div>
 </div>
 <div class="flex flex-col gap-2 mt-2">
 <label class="font-label-bold text-label-bold text-on-surface-variant uppercase" for="regTag">Tag de Clash Royale</label>
 <div class="relative shadow-[inset_0_4px_8px_rgba(0,0,0,0.5)] rounded-xl bg-background overflow-hidden border-2 border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/50 transition-all">
 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-label-bold text-label-bold">#</span>
-<input class="w-full bg-transparent text-on-background py-3 pl-10 pr-4 outline-none font-body-md uppercase placeholder:text-outline-variant placeholder:normal-case" id="regTag" placeholder="Ej. YQU8LR9P" required="" type="text">
+<input class="w-full bg-transparent text-on-background py-3 pl-10 pr-4 outline-none font-body-md uppercase placeholder:text-outline-variant placeholder:normal-case" id="regTag" placeholder="Ej. YQU8LR9P" required="" type="text"/>
 </div>
 <p class="text-[12px] text-on-surface-variant/70 font-body-md mt-1">Encuéntralo en tu perfil del juego debajo de tu nombre.</p>
 </div>
 <button class="push-button mt-stack-sm bg-tertiary text-on-tertiary-container font-headline-md text-headline-md py-4 rounded-xl border-4 border-on-tertiary-fixed-variant shadow-[0_6px_0_0_#574500] hover:bg-tertiary-fixed-dim transition-colors flex items-center justify-center gap-2 w-full uppercase group" id="regBtn" type="submit">
-<span class="">Inscribirme</span>
+<span>Inscribirme</span>
 <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </button>
 </form>
 <div class="mt-4 hidden" id="toast-container"></div>
 </div>
 <div class="flex flex-col gap-4">
-  <!-- 1st Place -->
-  <div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-tertiary shadow-[0_6px_0_0_#574500] relative overflow-hidden group transition-all">
-    <div class="absolute inset-0 bg-gradient-to-br from-tertiary/20 to-transparent pointer-events-none"></div>
-    <div class="flex items-center gap-4 relative z-10">
-      <div class="w-16 h-16 rounded-2xl bg-tertiary text-on-tertiary border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
-        <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
-      </div>
-      <div>
-        <h3 class="font-label-bold text-label-bold text-tertiary uppercase mb-1">1er Lugar</h3>
-        <p class="font-headline-md text-headline-md text-on-surface drop-shadow-[0_2px_0_rgba(0,0,0,0.8)]">50% de lo recaudado</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2nd Place -->
-  <div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-outline-variant shadow-[0_6px_0_0_rgba(0,0,0,0.3)] relative overflow-hidden group transition-all">
-    <div class="absolute inset-0 bg-gradient-to-br from-on-surface/10 to-transparent pointer-events-none"></div>
-    <div class="flex items-center gap-4 relative z-10">
-      <div class="w-16 h-16 rounded-2xl bg-outline-variant text-on-surface border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
-        <span class="material-symbols-outlined text-[32px]">military_tech</span>
-      </div>
-      <div>
-        <h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-1">2do Lugar</h3>
-        <p class="font-headline-md text-headline-md text-on-surface">30% de lo recaudado</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3rd Place -->
-  <div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-[#8B4513] shadow-[0_6px_0_0_rgba(0,0,0,0.3)] relative overflow-hidden group transition-all">
-    <div class="absolute inset-0 bg-gradient-to-br from-[#8B4513]/10 to-transparent pointer-events-none"></div>
-    <div class="flex items-center gap-4 relative z-10">
-      <div class="w-16 h-16 rounded-2xl bg-[#CD7F32] text-white border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
-        <span class="material-symbols-outlined text-[32px]">military_tech</span>
-      </div>
-      <div>
-        <h3 class="font-label-bold text-label-bold text-[#CD7F32] uppercase mb-1">3er Lugar</h3>
-        <p class="font-headline-md text-headline-md text-on-surface">20% de lo recaudado</p>
-      </div>
-    </div>
-  </div>
+<div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-tertiary shadow-[0_6px_0_0_#574500] relative overflow-hidden group transition-all">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary/20 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-16 h-16 rounded-2xl bg-tertiary text-on-tertiary border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<div><h3 class="font-label-bold text-label-bold text-tertiary uppercase mb-1">1er Lugar</h3><p class="font-headline-md text-headline-md text-on-surface drop-shadow-[0_2px_0_rgba(0,0,0,0.8)]">50% de lo recaudado</p></div>
+</div></div>
+<div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-outline-variant shadow-[0_6px_0_0_rgba(0,0,0,0.3)] relative overflow-hidden group transition-all">
+<div class="absolute inset-0 bg-gradient-to-br from-on-surface/10 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-16 h-16 rounded-2xl bg-outline-variant text-on-surface border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]">military_tech</span>
+</div>
+<div><h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-1">2do Lugar</h3><p class="font-headline-md text-headline-md text-on-surface">30% de lo recaudado</p></div>
+</div></div>
+<div class="bg-surface-container-high rounded-2xl p-stack-sm border-4 border-[#8B4513] shadow-[0_6px_0_0_rgba(0,0,0,0.3)] relative overflow-hidden group transition-all">
+<div class="absolute inset-0 bg-gradient-to-br from-[#8B4513]/10 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-16 h-16 rounded-2xl bg-[#CD7F32] text-white border-4 border-black/20 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]">military_tech</span>
+</div>
+<div><h3 class="font-label-bold text-label-bold text-[#CD7F32] uppercase mb-1">3er Lugar</h3><p class="font-headline-md text-headline-md text-on-surface">20% de lo recaudado</p></div>
+</div></div>
 </div>
 </div>
 <div class="lg:col-span-8 flex flex-col gap-stack-md order-1 lg:order-2">
 <div class="bg-surface-container-low rounded-2xl p-stack-md border-4 border-black/20 shadow-[0_8px_0_0_rgba(0,0,0,0.4)] min-h-[500px] flex flex-col">
 <div class="flex items-end justify-between border-b-2 border-outline-variant/30 pb-4 mb-stack-md">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary text-[32px]">groups</span>
-<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface m-0 leading-none">Jugadores Inscritos</h2>
-</div>
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[32px]">groups</span><h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface m-0 leading-none">Jugadores Inscritos</h2></div>
 <div class="bg-surface text-on-surface font-label-bold text-label-bold px-4 py-2 rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)] border-2 border-outline-variant flex items-center gap-2">
 <div class="w-2 h-2 rounded-full bg-error shadow-[0_0_8px_rgba(255,180,171,0.8)] animate-pulse"></div>
-<span id="player-count" class="">0 Confirmados</span>
+<span id="player-count">0 Confirmados</span>
 </div>
 </div>
-<div class="flex-1 flex flex-col items-center justify-center gap-4 text-on-surface-variant" id="players-loading">
-          <span class="material-symbols-outlined text-[48px] text-error">error</span>
-          <p class="font-label-bold text-error uppercase">Error al cargar datos</p>
-        </div>
+<div class="flex-1 flex flex-col items-center justify-center gap-4 text-on-surface-variant hidden" id="players-loading">
+<span class="material-symbols-outlined text-[48px] text-error">error</span>
+<p class="font-label-bold text-error uppercase">Error al cargar datos</p>
+</div>
 <div class="flex-1 flex flex-col items-center justify-center gap-4 text-on-surface-variant hidden" id="players-empty">
 <div class="w-24 h-24 bg-surface rounded-3xl shadow-[inset_0_4px_8px_rgba(0,0,0,0.5)] border-2 border-outline-variant flex items-center justify-center opacity-50 mb-2">
 <span class="material-symbols-outlined text-[48px]">sentiment_dissatisfied</span>
@@ -115,206 +132,654 @@
 <h3 class="font-headline-md text-headline-md">La arena está vacía</h3>
 <p class="font-body-md text-center max-w-md">¡Sé el primero en inscribirte y asegurar tu lugar en el torneo!</p>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-base hidden content-start overflow-y-auto pr-2 max-h-[600px] scrollbar-thin scrollbar-thumb-outline scrollbar-track-surface" id="players-grid">
-<!-- Player cards will be injected here -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-base hidden content-start overflow-y-auto pr-2 max-h-[600px]" id="players-grid"></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- =================== FIN VIEW: INSCRITOS =================== -->
+
+<!-- ======================= VIEW: EN VIVO ======================= -->
+<div class="view" id="view-en-vivo" data-view="en-vivo">
+<div class="flex flex-col w-full relative">
+<div class="max-w-7xl mx-auto w-full px-container-margin py-stack-md flex flex-col xl:flex-row gap-stack-md">
+<div class="flex-1 flex flex-col gap-stack-md">
+<div class="w-full relative shadow-[0_8px_0_0_rgba(0,0,0,0.4)] rounded-xl border-4 border-black bg-surface-container overflow-hidden">
+<div class="absolute top-4 left-4 z-10 flex gap-2">
+<span class="bg-error text-on-error font-label-bold text-label-bold px-3 py-1 rounded-full border-2 border-black shadow-[0_2px_0_0_#000] flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> EN VIVO</span>
+<span class="bg-tertiary text-on-tertiary-fixed font-label-bold text-label-bold px-3 py-1 rounded-full border-2 border-black shadow-[0_2px_0_0_#000]">TORNEO ESTELAR</span>
+</div>
+<div class="w-full aspect-video bg-black relative">
+<iframe id="twitch-player" src="https://player.twitch.tv/?channel=monstercat&parent=davidpaniagua5.github.io&muted=true" height="100%" width="100%" allowfullscreen frameborder="0"></iframe>
+</div>
+<div class="bg-surface-container p-4 flex items-center justify-between border-t-4 border-black/20">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border-2 border-tertiary bg-surface-container-high overflow-hidden"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKBNwwPv9vook4dyiR_SNMoVAEvjv4GwYQYw2I7G9_8SjaS6N4__NKAXNE_NTj-zgAulg5O-TDL0Vi-a1pTMBQaj159T6YIorPBvTZCCLNF4_M9a_IiSk6xlLdq3CfUpIx1UrV8kPMHgTR63XG25-TLrOUp6nm5ZOl2Q2L68o-sLINq_HKHpMuZMC2ovObmo9xkXuL0ROdAjjnstq0HyXEZt1R4r2kTc8S6okNjhKnlbzkvgMFKm60"/></div>
+<div class="flex flex-col"><span class="font-headline-md text-body-lg text-on-surface">Gran Final - Al Mejor de 3</span><span class="font-label-bold text-label-bold text-primary">Casters: Alvaro845 &amp; WithZack</span></div>
+</div>
+<div class="flex gap-2">
+<button class="push-button w-10 h-10 rounded-lg bg-surface-container-highest border-2 border-black flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-colors"><span class="material-symbols-outlined">share</span></button>
+<button class="push-button w-10 h-10 rounded-lg bg-surface-container-highest border-2 border-black flex items-center justify-center hover:bg-tertiary hover:text-on-tertiary-fixed transition-colors"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span></button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="bg-surface-container-low rounded-xl border-4 border-black shadow-[0_6px_0_0_rgba(0,0,0,0.4)] p-6 relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+<div class="flex items-center gap-2 mb-stack-sm"><span class="material-symbols-outlined text-secondary text-[28px]" style="font-variation-settings: 'FILL' 1;">swords</span><h3 class="font-headline-md text-headline-md text-on-surface">Siguiente Partida</h3></div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex flex-col items-center gap-2 w-1/3">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-highest border-4 border-black overflow-hidden relative shadow-[0_4px_0_0_rgba(0,0,0,0.3)]"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-HdeWP44xPoFaeu5Jv0JWlsTOA0tjylh-Zz1_gSTnjdZG-AY_yJCKHQZ5aZmPnjLxgT8qokAat9SkWmwPsvrjsWPs9YHwg6Q7nE6v9AtdYppZdV3lFp9aj5KVoQQApPPJ-CeHXxfsps_ZJUlHLyK_Em5gALdg9sqryAM3Yt1CpYWUuHkOyPXIgy_4TYTI7ows8d63Ic-jsA-FOI2S4WUVxcTwGUiZBrp6GLccP1EiCHZnYgHUwZ_6"/></div>
+<span class="font-label-bold text-label-bold text-on-surface-variant truncate w-full text-center">EL_LARRY</span>
+</div>
+<div class="flex flex-col items-center justify-center w-1/3"><span class="font-headline-md text-headline-lg-mobile text-on-surface-variant italic opacity-50">VS</span><span class="font-label-bold text-label-bold text-tertiary bg-tertiary/10 px-3 py-1 rounded-full mt-2">18:30 GMT</span></div>
+<div class="flex flex-col items-center gap-2 w-1/3">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-highest border-4 border-black overflow-hidden relative shadow-[0_4px_0_0_rgba(0,0,0,0.3)]"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkhEyP5-3zF3GNfOcfVxvWSbq4grpEGk2RYGDHwvtwyCZKD-IKYzwoARGpWRZvGUgomfV0s-RJUiHeK-ckkr0uvqCtyLRtJV2us9ktspT1sh1KRJpXumTmOhHYBWUX8TbxVD3thyxbmxyw8If7wjqEAiuSHGREgm5xWLAI59hllqM2XBonFyfG6EU5fn1NR8lQ4sth2w4O3SK898ircoUXmp_T5Whrq02k1t0xUVhuL3_0LoNZS-Zn"/></div>
+<span class="font-label-bold text-label-bold text-on-surface-variant truncate w-full text-center">SPINNER_99</span>
+</div>
+</div>
+<button class="push-button w-full mt-stack-sm py-3 bg-secondary-container text-on-secondary-container font-label-bold text-label-bold rounded-lg border-2 border-black flex items-center justify-center gap-2 hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span> RECORDARME</button>
+</div>
+<div class="bg-surface-container-low rounded-xl border-4 border-black shadow-[0_6px_0_0_rgba(0,0,0,0.4)] p-6">
+<div class="flex items-center gap-2 mb-stack-sm"><span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">history</span><h3 class="font-headline-md text-headline-md text-on-surface">Último Resultado</h3></div>
+<div class="bg-surface-container p-4 rounded-lg border-2 border-black shadow-inner flex items-center justify-between relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-tertiary/20 to-transparent"></div>
+<div class="flex items-center gap-3 relative z-10">
+<div class="relative"><img class="w-12 h-12 rounded-xl border-2 border-tertiary bg-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLaVgpLUkaA6n8eMd5SU04yzDSdXA2kQP-anLLme5wwTQ8sYl4G6_aRm1g4C6g4pBImepxqi5ykJwXD1VjXPQVaRvobY8Sr_jaN7SQCYfgmPGshh0mi2eozoLUXFR0AFuTb2pPXMDpgAVxEEy9lQtEaALl_RW_ZWJF2nvmwWspa3c8yK_RSlGKa2N3G50RIqCnd3DEG2DjjR0TFpT6l5bNLkdKYuMhD3iZCQMewcXwFpUghI3YFp_u"/><span class="absolute -bottom-2 -right-2 bg-tertiary text-on-tertiary-fixed font-label-bold text-[10px] px-1 rounded-sm border border-black">WIN</span></div>
+<span class="font-headline-md text-body-lg text-tertiary">Sir_Lancelot</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface bg-surface-container-highest px-4 py-1 rounded-lg border-2 border-black shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)] z-10">2 - 1</div>
+<div class="flex items-center gap-3 relative z-10 opacity-60 grayscale"><span class="font-headline-md text-body-lg text-on-surface-variant">MinerBoy</span><img class="w-12 h-12 rounded-xl border-2 border-black bg-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlzSArwMIX_EzjL7v_dK6IiSEv7k8v5Mii6f-FNWfn-ViZ_tEyk537FM6IDj0B00E_QHgRUEAi6Od1m40EHYVtry1F6-X1FVUbww6ZU7HqjY_xS8OPMhTt3YmhfkdjopU-UA0t8HVWj4P-8VJP595P9DhyZ4uqQOMr0gNPTi1f6s-3hcLPnsId7x-jmK5q896l3RiegzZd3TqKDjK8e4maKK0wrif689OEjlTH9q9xoDwLtktbqEWA"/></div>
+</div>
+<div class="mt-4 flex gap-2"><span class="px-2 py-1 bg-surface-container-highest rounded border border-outline-variant font-label-bold text-[12px] text-on-surface-variant">Semifinal A</span><span class="px-2 py-1 bg-surface-container-highest rounded border border-outline-variant font-label-bold text-[12px] text-on-surface-variant">Duración: 14:23</span></div>
+</div>
+</div>
+</div>
+<div class="w-full xl:w-96 flex flex-col gap-stack-md shrink-0">
+<div class="bg-surface-container rounded-xl border-4 border-black shadow-[0_6px_0_0_rgba(0,0,0,0.4)] h-[500px] flex flex-col">
+<div class="p-4 border-b-4 border-black/20 bg-surface-container-high flex justify-between items-center rounded-t-lg">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary">chat</span><h3 class="font-headline-md text-body-lg text-on-surface">Chat en Vivo</h3></div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span><span class="font-label-bold text-[12px] text-on-surface-variant">1.2K Viendo</span></div>
+</div>
+<div class="flex-1 overflow-hidden" id="chat-container">
+<iframe id="twitch-chat" src="https://www.twitch.tv/embed/monstercat/chat?parent=davidpaniagua5.github.io&darkpopout" height="100%" width="100%" frameborder="0"></iframe>
+</div>
+<div class="bg-gradient-to-b from-surface-container-high to-surface-container border-4 border-tertiary rounded-xl p-4 shadow-[0_6px_0_0_#efc200]">
+<div class="flex items-center justify-center gap-2 mb-4"><span class="material-symbols-outlined text-tertiary text-[24px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span><h3 class="font-headline-md text-body-lg text-tertiary uppercase tracking-wider text-center">Bolsa de Premios</h3><span class="material-symbols-outlined text-tertiary text-[24px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span></div>
+<div class="flex flex-col gap-3">
+<div class="bg-surface-container-lowest rounded-lg border-2 border-tertiary p-3 flex items-center gap-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-tertiary/10"></div>
+<div class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center border-2 border-black z-10 shrink-0"><span class="font-headline-md text-on-tertiary-fixed text-[20px]">1</span></div>
+<div class="flex flex-col z-10 w-full"><span class="font-label-bold text-label-bold text-on-surface-variant uppercase text-[10px]">Campeón</span><span class="font-headline-md text-headline-md text-tertiary drop-shadow-[0_1px_0_#000]">$5,000 USD</span></div>
+<span class="material-symbols-outlined text-tertiary/30 text-[48px] absolute right-2 -bottom-2 z-0">trophy</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border-2 border-outline p-3 flex items-center gap-4"><div class="w-8 h-8 rounded-full bg-outline flex items-center justify-center border-2 border-black shrink-0"><span class="font-headline-md text-surface-container-lowest text-[16px]">2</span></div><div class="flex flex-col"><span class="font-label-bold text-label-bold text-on-surface-variant uppercase text-[10px]">Subcampeón</span><span class="font-headline-md text-body-lg text-outline drop-shadow-[0_1px_0_#000]">$2,500 USD</span></div></div>
+<div class="bg-surface-container-lowest rounded-lg border-2 border-[#cd7f32] p-3 flex items-center gap-4"><div class="w-8 h-8 rounded-full bg-[#cd7f32] flex items-center justify-center border-2 border-black shrink-0"><span class="font-headline-md text-surface-container-lowest text-[16px]">3</span></div><div class="flex flex-col"><span class="font-label-bold text-label-bold text-on-surface-variant uppercase text-[10px]">Tercer Lugar</span><span class="font-headline-md text-body-lg text-[#cd7f32] drop-shadow-[0_1px_0_#000]">$1,000 USD</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- =================== FIN VIEW: EN VIVO =================== -->
+
+<!-- ======================= VIEW: VOTAR ======================= -->
+<div class="view" id="view-votar" data-view="votar">
+<div class="flex flex-col w-full">
+<section class="py-stack-lg relative overflow-hidden">
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-tertiary blur-[150px] rounded-full"></div>
+</div>
+<div class="max-w-7xl mx-auto px-container-margin w-full grid grid-cols-1 lg:grid-cols-12 gap-stack-lg relative z-10">
+<div class="col-span-1 lg:col-span-8 flex flex-col gap-stack-md">
+<div class="flex flex-col gap-base mb-stack-sm">
+<div class="flex items-center gap-stack-sm"><span class="w-12 h-2 bg-tertiary shadow-[0_2px_0_0_#cea700]"></span><span class="font-label-bold text-label-bold text-tertiary uppercase tracking-widest">Fase Final</span></div>
+<h1 class="font-display-hero text-display-hero text-on-background uppercase drop-shadow-[0_4px_4px_rgba(0,0,0,0.6)] leading-none">¿Quién es tu<br/>favorito?</h1>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md" id="votar-grid">
+<div class="bg-surface-container rounded-2xl p-stack-md flex flex-col gap-stack-sm shadow-[0_8px_0_0_#0c0e16,0_0_0_4px_#0c0e16] transform transition-transform hover:-translate-y-2 relative overflow-hidden group" data-candidate="SurgicalGoblin">
+<div class="flex items-center gap-stack-sm relative z-10">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-highest shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),0_0_0_4px_#434655] overflow-hidden relative shrink-0"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBleirksVYNGShACoJPQ7QFTaX_AMvyvU4nNB3obRBsDTBeqOC38WndItcYnPHUk2hUqJ20ivVwDoPftIkHdqyh0zLwasQskjc9AgMHewFUq07pQ9Skiyp9EccOt4ykZEbFpdcimOFnRz22j4rDM9l7yWBr5T2sliB4lrc7UtEXt-msE6x9xw8VX8Oz_aC4-LKA9RfcrY2yA_OlQeGmC2PjgjrKNpg35Wq1fGXchHMmarZ66VAKgfF"/></div>
+<div class="flex-col flex flex-1 min-w-0"><h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">SurgicalGoblin</h2><span class="font-label-bold text-label-bold text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full w-max mt-2">WIN RATE: 78%</span></div>
+</div>
+<div class="relative z-10 flex flex-col gap-2 mt-auto">
+<div class="flex justify-between items-end"><span class="font-label-bold text-label-bold text-on-surface-variant">APOYO FAN</span><span class="font-headline-md text-headline-md text-primary vote-pct">42%</span></div>
+<div class="h-6 bg-surface-container-highest rounded-full shadow-[inset_0_4px_6px_rgba(0,0,0,0.5)] p-1 overflow-hidden"><div class="h-full bg-primary rounded-full relative vote-bar" style="width:42%"></div></div>
+</div>
+<button class="vote-btn mt-base w-full py-4 bg-tertiary rounded-xl font-headline-md text-headline-md text-on-tertiary-fixed shadow-[0_6px_0_0_#cea700,0_0_0_4px_#574500] active:shadow-[0_2px_0_0_#cea700,0_0_0_4px_#574500] active:translate-y-[4px] transition-all uppercase tracking-widest">¡Votar!</button>
+</div>
+<div class="bg-surface-container rounded-2xl p-stack-md flex flex-col gap-stack-sm shadow-[0_8px_0_0_#0c0e16,0_0_0_4px_#0c0e16] transform transition-transform hover:-translate-y-2 relative overflow-hidden group" data-candidate="IceMaster_21">
+<div class="flex items-center gap-stack-sm relative z-10">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-highest shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),0_0_0_4px_#434655] overflow-hidden relative shrink-0"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgTCuMtbd15VRB-FjUmWONqIQpP2N4v9qnkUU3Suy8FPCtoxHdmK2GoGlkySrFPuIp_CBsunJX4bJyFitnd6HqN5jgnRtcBo0rjNuLDbw3wmgDeF_I7e3S9jkClop0QRIw5s9WUlP4fmLYE4O9-SvYQO-Q_irOdUMSP5GKECpqCKjLAnZ-eYwoj0Cc4CkncOPNzyMVSYAb_eEhpIvKlMiNO6reWaiAF143ypZiseCSZGdLoMCeNvkJ"/></div>
+<div class="flex-col flex flex-1 min-w-0"><h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">IceMaster_21</h2><span class="font-label-bold text-label-bold text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full w-max mt-2">WIN RATE: 75%</span></div>
+</div>
+<div class="relative z-10 flex flex-col gap-2 mt-auto">
+<div class="flex justify-between items-end"><span class="font-label-bold text-label-bold text-on-surface-variant">APOYO FAN</span><span class="font-headline-md text-headline-md text-primary vote-pct">31%</span></div>
+<div class="h-6 bg-surface-container-highest rounded-full shadow-[inset_0_4px_6px_rgba(0,0,0,0.5)] p-1 overflow-hidden"><div class="h-full bg-primary rounded-full relative vote-bar" style="width:31%"></div></div>
+</div>
+<button class="vote-btn mt-base w-full py-4 bg-tertiary rounded-xl font-headline-md text-headline-md text-on-tertiary-fixed shadow-[0_6px_0_0_#cea700,0_0_0_4px_#574500] active:shadow-[0_2px_0_0_#cea700,0_0_0_4px_#574500] active:translate-y-[4px] transition-all uppercase tracking-widest">¡Votar!</button>
+</div>
+<div class="bg-surface-container rounded-2xl p-stack-md flex flex-col gap-stack-sm shadow-[0_8px_0_0_#0c0e16,0_0_0_4px_#0c0e16] transform transition-transform hover:-translate-y-2 relative overflow-hidden group" data-candidate="ShadowPro">
+<div class="flex items-center gap-stack-sm relative z-10">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-highest shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),0_0_0_4px_#434655] overflow-hidden relative shrink-0"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTX8vNjzAzt64xEfKY3F7n0x8wlWKA3VJcKL59JeN0CHlouVSnLwu3AGOi4kWerH32iC7z4APgsr_kccSgX1rU3JmAWqeBen9sheOdI90N_lMi5epEoT-GmR0uxK9msrn-KbDbyvo8gjU5MZIPOZ91_sJGe0ScXc_gtJCm6dNMLPq9EHUF33IZCnpUDQIJqcKxWsth1A5H_ks_yOJH5s7m40CVmLRgHRlGnsAg36xYkN3KSeDj6PbG"/></div>
+<div class="flex-col flex flex-1 min-w-0"><h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">ShadowPro</h2><span class="font-label-bold text-label-bold text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full w-max mt-2">WIN RATE: 69%</span></div>
+</div>
+<div class="relative z-10 flex flex-col gap-2 mt-auto">
+<div class="flex justify-between items-end"><span class="font-label-bold text-label-bold text-on-surface-variant">APOYO FAN</span><span class="font-headline-md text-headline-md text-primary vote-pct">18%</span></div>
+<div class="h-6 bg-surface-container-highest rounded-full shadow-[inset_0_4px_6px_rgba(0,0,0,0.5)] p-1 overflow-hidden"><div class="h-full bg-primary rounded-full relative vote-bar" style="width:18%"></div></div>
+</div>
+<button class="vote-btn mt-base w-full py-4 bg-tertiary rounded-xl font-headline-md text-headline-md text-on-tertiary-fixed shadow-[0_6px_0_0_#cea700,0_0_0_4px_#574500] active:shadow-[0_2px_0_0_#cea700,0_0_0_4px_#574500] active:translate-y-[4px] transition-all uppercase tracking-widest">¡Votar!</button>
+</div>
+<div class="bg-surface-container rounded-2xl p-stack-md flex flex-col gap-stack-sm shadow-[0_8px_0_0_#0c0e16,0_0_0_4px_#0c0e16] transform transition-transform hover:-translate-y-2 relative overflow-hidden group" data-candidate="TankSmash">
+<div class="flex items-center gap-stack-sm relative z-10">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-highest shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),0_0_0_4px_#434655] overflow-hidden relative shrink-0"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRs2DV-lM6DPpgJ-CYHEtNtnR-U49aRYliYt4fO8fdudAskfYfbKN3Ekk8FnV72nuNjePpU-4upsdpyTJJfFbjbZfwATYOVGL4ENnK7LMo2ysid3flKdpwKANCZ2IOff4LaoMEdzXQOW7LPZq2HQVewNooS9rIeegDV2WzujURTgld_6xVgD2UT_7SLAmET9w9b_2RgJH-18nU6rKeZAsyRHcR75uBVf-C1LxdVzD38OWeZ-K5sZXT"/></div>
+<div class="flex-col flex flex-1 min-w-0"><h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">TankSmash</h2><span class="font-label-bold text-label-bold text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full w-max mt-2">WIN RATE: 62%</span></div>
+</div>
+<div class="relative z-10 flex flex-col gap-2 mt-auto">
+<div class="flex justify-between items-end"><span class="font-label-bold text-label-bold text-on-surface-variant">APOYO FAN</span><span class="font-headline-md text-headline-md text-primary vote-pct">9%</span></div>
+<div class="h-6 bg-surface-container-highest rounded-full shadow-[inset_0_4px_6px_rgba(0,0,0,0.5)] p-1 overflow-hidden"><div class="h-full bg-primary rounded-full relative vote-bar" style="width:9%"></div></div>
+</div>
+<button class="vote-btn mt-base w-full py-4 bg-tertiary rounded-xl font-headline-md text-headline-md text-on-tertiary-fixed shadow-[0_6px_0_0_#cea700,0_0_0_4px_#574500] active:shadow-[0_2px_0_0_#cea700,0_0_0_4px_#574500] active:translate-y-[4px] transition-all uppercase tracking-widest">¡Votar!</button>
+</div>
+</div>
+</div>
+<div class="col-span-1 lg:col-span-4 flex flex-col gap-stack-md">
+<div class="sticky top-28 flex flex-col gap-stack-md">
+<div class="bg-surface-container rounded-2xl p-stack-md shadow-[0_8px_0_0_#0c0e16,0_0_0_4px_#0c0e16] flex flex-col gap-stack-sm text-center relative overflow-hidden">
+<span class="material-symbols-outlined text-[64px] text-tertiary drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)] mx-auto relative z-10">redeem</span>
+<div class="flex flex-col gap-1 relative z-10"><h3 class="font-headline-md text-headline-md text-on-surface uppercase">Recompensa<br/>de Votante</h3><p class="font-body-md text-body-md text-on-surface-variant">¡Vota por tu jugador favorito y gana 500 Gemas si se corona campeón!</p></div>
+<div class="bg-surface-container-highest rounded-xl p-4 mt-2 shadow-[inset_0_4px_8px_rgba(0,0,0,0.6)] relative z-10 flex items-center justify-center gap-3"><img class="w-10 h-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhiPaGLeP9oHIAf65FeERrT2ICUALXuzlNVVpkcRRGgNyBR6fsWyeYzMeAnq8hTzbAZ7x_QrL5KiOWpCR_Fs5ZHocQQ_AIO9GmvHut0HzX3tEsK2VJkbwVnbFP89UW0PISaRTi1lMJYKA_E-5zpA5Fv6n_eqj7Z93ZvhT5i4F7BBhYzqvutZ_P7bhFQzfun-inUjaBmvuQajuNrCYcNtQIcoGV9Wl-auuZJwE7nrElPn0YvUhpI2XY"/><span class="font-display-hero text-[32px] leading-none text-on-surface">500</span></div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-stack-md shadow-[inset_0_8px_16px_rgba(0,0,0,0.8),0_0_0_4px_#0c0e16] flex flex-col gap-stack-sm text-center">
+<h4 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-widest">Líder Actual</h4>
+<div class="relative w-32 h-32 mx-auto mt-4">
+<div class="absolute inset-0 bg-tertiary rounded-full blur-[30px] opacity-30 animate-pulse"></div>
+<div class="absolute inset-0 rounded-full shadow-[0_8px_16px_rgba(0,0,0,0.8),0_0_0_4px_#ffe083] overflow-hidden bg-surface-container z-10 border-4 border-tertiary"><img class="w-full h-full object-cover scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_JJdMJ6WoUs4vcZsv0mN147T7suGgkIQbdkrDHwQbYSwd2A1zDl3C1DscxC1JnpC01oPPEEebEAuUVr8ieINTcLVXz4czXeQgowyVHzS7i-zKIQNsZkvrVo_CqDZ8PNNy_yL18-RWhyYovmfvLBHDCLmFYjEbxOTWosZHP6eyeQpH8nbn0y9G5wsYOowbYKe7UlVkOOOInsWnMnPGzI3TyfJnmgYebg_CM_ypF9H3dJPuE7zy3ZLL"/></div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-tertiary w-10 h-10 rounded-full flex items-center justify-center shadow-[0_4px_0_0_#574500,0_0_0_2px_#231b00] z-20"><span class="font-headline-md text-headline-md text-on-tertiary-fixed leading-none mt-1">1</span></div>
+</div>
+<div class="mt-6 flex flex-col gap-1"><span class="font-headline-md text-headline-md text-on-surface" id="leader-name">SurgicalGoblin</span><span class="font-label-bold text-label-bold text-tertiary" id="leader-pct">42% DE LOS VOTOS</span></div>
+</div>
 </div>
 </div>
 </div>
 </section>
 </div>
+</div>
+<!-- =================== FIN VIEW: VOTAR =================== -->
+
+<!-- ======================= VIEW: ADMIN ======================= -->
+<div class="view" id="view-admin" data-view="admin">
+<div class="flex flex-col w-full relative min-h-[80vh] px-container-margin py-stack-lg gap-stack-lg max-w-7xl mx-auto">
+<div class="absolute inset-0 z-40 flex items-center justify-center bg-background/95 backdrop-blur-md rounded-3xl border-4 border-black/40 shadow-[0_12px_0_0_rgba(0,0,0,0.5)] m-container-margin h-fit py-24 px-8" id="admin-auth">
+<div class="flex flex-col items-center gap-stack-md max-w-md w-full text-center">
+<img alt="Torneo Logo" class="w-32 h-32 object-contain drop-shadow-xl animate-bounce" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-nVeiLgBZ_VgBOvu9Y8icrYDCpC71AuXl8hmn9PYswkH0MtioaFWqUL1vnCtTOtgDMpUGHnXmM98HDs5g7lxpcZteNNPTIqXjFUP2HQ3tHCqBcFbwqLcLHQCEJvH6yfBhPiRSRatmzWxMNCxBk_wQ-WWdsusypLXyFS3nJ_aweQTEgX0KwPBX09ltxdROXqIHSqG1P3KDPIyS59Tg6d31Xqxa4XJSMJAfl2G-WQ9Zqeb_ZYZj2cSLBwZeHUt3OCJfXA"/>
+<h2 class="font-headline-lg text-headline-lg text-tertiary uppercase tracking-tight" style="-webkit-text-stroke: 1.5px #4e3e00;">Acceso Restringido</h2>
+<p class="font-body-md text-on-surface-variant">Ingresa el token de administrador para gestionar las inscripciones del torneo.</p>
+<div class="flex w-full gap-base mt-4">
+<input class="flex-1 bg-surface-container-highest border-4 border-black/20 rounded-xl px-4 py-3 font-label-bold text-on-surface shadow-[inset_0_4px_4px_rgba(0,0,0,0.3)] focus:outline-none focus:ring-2 focus:ring-tertiary placeholder:text-on-surface-variant/50" id="admin-token" placeholder="Token Secreto..." type="password"/>
+<button class="push-button bg-tertiary text-on-tertiary-container border-4 border-black/40 rounded-xl px-6 py-3 font-label-bold uppercase shadow-[0_6px_0_0_rgba(0,0,0,0.5)] hover:bg-tertiary-fixed transition-colors" onclick="loginAdmin()">Entrar</button>
+</div>
+<p class="font-label-bold text-error hidden mt-2" id="auth-error">Token incorrecto. Intenta de nuevo.</p>
+</div>
+</div>
+<div class="flex flex-col w-full gap-stack-lg opacity-20 pointer-events-none transition-opacity duration-500" id="admin-dashboard">
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div class="flex flex-col gap-base"><h1 class="font-display-hero text-display-hero text-on-background uppercase tracking-tight" style="-webkit-text-stroke: 2px #001551;">Panel Admin</h1><p class="font-body-lg text-on-surface-variant max-w-2xl">Supervisa y gestiona el estado de las tropas... digo, jugadores inscritos al torneo.</p></div>
+<button class="push-button w-fit bg-surface-container-high text-on-surface border-4 border-black/40 rounded-xl px-4 py-2 font-label-bold uppercase shadow-[0_4px_0_0_rgba(0,0,0,0.5)] flex items-center gap-2" onclick="logoutAdmin()"><span class="material-symbols-outlined text-[20px]">logout</span> Salir</button>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-3 gap-stack-md w-full">
+<div class="bg-primary-container text-on-primary-container border-4 border-black/30 rounded-2xl p-6 shadow-[0_8px_0_0_rgba(0,0,0,0.4)] flex flex-col items-center text-center relative overflow-hidden"><span class="font-label-bold uppercase tracking-widest opacity-80 mb-2">Total Inscritos</span><span class="font-headline-lg text-headline-lg text-white" id="stat-total">142</span></div>
+<div class="bg-tertiary text-on-tertiary-container border-4 border-black/30 rounded-2xl p-6 shadow-[0_8px_0_0_rgba(0,0,0,0.4)] flex flex-col items-center text-center relative overflow-hidden"><span class="font-label-bold uppercase tracking-widest opacity-80 mb-2 text-on-tertiary-fixed-variant">Pendientes</span><span class="font-headline-lg text-headline-lg" id="stat-pending">12</span></div>
+<div class="bg-surface-container-highest text-on-surface border-4 border-black/30 rounded-2xl p-6 shadow-[0_8px_0_0_rgba(0,0,0,0.4)] flex flex-col items-center text-center relative overflow-hidden"><span class="font-label-bold uppercase tracking-widest opacity-80 mb-2 text-primary">Verificados</span><span class="font-headline-lg text-headline-lg text-primary-fixed" id="stat-verified">130</span></div>
+</section>
+<section class="flex flex-col gap-stack-sm w-full relative">
+<div class="flex items-center justify-between mb-4"><h2 class="font-headline-md text-headline-md text-on-background flex items-center gap-3"><span class="material-symbols-outlined text-tertiary text-[32px]">hourglass_top</span> Solicitudes Pendientes</h2><button class="text-primary hover:text-tertiary transition-colors" onclick="fetchPendingRequests()" title="Refrescar"><span class="material-symbols-outlined text-[28px]">refresh</span></button></div>
+<div class="w-full py-16 flex flex-col items-center justify-center gap-4 hidden" id="loading-state"><span class="material-symbols-outlined animate-spin text-[48px] text-tertiary">cycle</span><span class="font-label-bold text-on-surface-variant uppercase">Cargando tropas...</span></div>
+<div class="w-full bg-surface-container border-4 border-black/20 border-dashed rounded-2xl py-16 flex flex-col items-center justify-center gap-4 hidden" id="empty-state"><span class="material-symbols-outlined text-[64px] text-surface-variant">check_circle</span><span class="font-headline-md text-on-surface-variant text-center max-w-sm">¡Arena despejada! No hay solicitudes pendientes.</span></div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-stack-md w-full" id="requests-grid"></div>
+</section>
+</div>
+</div>
+</div>
+<!-- =================== FIN VIEW: ADMIN =================== -->
+
+</main>
+
+<footer class="w-full bg-surface-container-lowest border-t-4 border-black/20 py-stack-lg">
+  <div class="max-w-7xl mx-auto px-container-margin flex flex-col items-center gap-stack-md">
+    <div class="flex items-center gap-base opacity-60">
+      <img alt="Logo" class="h-8 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyEe0IQljHKkmAPi_bgFUyWbRu2S84IAXAxH5GkWcXExeXNt0SsswsXWZuNigAqhWHn-Eb3ggf2SM23x9T0SrOkEQn-kqvqEL7B6jG9lK48WyQrAw7DY98KzdPCCOs4Kd1NCRmDlEBBt1Yv1-7pp9-SXpp8HbOURVs1iRR0cSGwpzD2QAOl-TG6BwVJxxtQuNeCXA0QUXay0MsB7L-gr7ebvPHMesRyygA4zijv9kK0UvkEK7sxNOu"/>
+      <span class="font-label-bold text-on-surface">CLASH ROYALE TOURNAMENT</span>
+    </div>
+    <p class="text-body-md text-on-surface-variant text-center max-w-2xl">This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see Supercell's Fan Content Policy.</p>
+    <div class="flex gap-stack-md text-on-surface-variant">
+      <span class="material-symbols-outlined hover:text-tertiary cursor-pointer">trophy</span>
+      <span class="material-symbols-outlined hover:text-tertiary cursor-pointer">swords</span>
+      <span class="material-symbols-outlined hover:text-tertiary cursor-pointer">shield</span>
+    </div>
+  </div>
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // 1. Supabase Initialization (Exact keys provided)
-    const supabaseUrl = 'https://buormvifztmeanauokmg.supabase.co';
-    const supabaseKey = 'sb_publishable_OxIdb1bpWolcgM-_fqZ0BA_0zq9mFpa';
-    const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+document.addEventListener('DOMContentLoaded', () => {
 
-    // 2. Backend URL (Exact URL provided)
-    const backendUrl = 'https://torneo-coecys.duckdns.org';
+  /* ============================================================
+     ROUTER: maneja el cambio entre las 4 vistas usando el hash de la URL.
+     Ej: torneo.html#en-vivo muestra la vista "En Vivo".
+     ============================================================ */
+  const views = document.querySelectorAll('.view');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const ACTIVE_NAV = ['bg-tertiary', 'text-on-tertiary-container', 'shadow-[0_4px_0_0_#574500]'];
 
-    // Elements
-    const form = document.getElementById('registration-form');
-    const nameInput = document.getElementById('regName');
-    const tagInput = document.getElementById('regTag');
-    const submitBtn = document.getElementById('regBtn');
-    const toastContainer = document.getElementById('toast-container');
-    
-    const playersGrid = document.getElementById('players-grid');
-    const playersLoading = document.getElementById('players-loading');
-    const playersEmpty = document.getElementById('players-empty');
-    const playerCountSpan = document.getElementById('player-count');
-
-    // UI Feedback Helper
-    function showToast(message, type = 'success') {
-      const bgColor = type === 'success' ? 'bg-secondary-container' : 'bg-error-container';
-      const textColor = type === 'success' ? 'text-on-secondary-container' : 'text-on-error-container';
-      const icon = type === 'success' ? 'check_circle' : 'error';
-      const borderColor = type === 'success' ? 'border-on-secondary-fixed' : 'border-error';
-      
-      const toast = document.createElement('div');
-      toast.className = `flex items-center gap-3 p-4 rounded-xl ${bgColor} ${textColor} border-2 ${borderColor} shadow-[0_4px_0_0_rgba(0,0,0,0.3)] animate-[slideIn_0.3s_ease-out]`;
-      toast.innerHTML = `
-        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">${icon}</span>
-        <span class="font-label-bold text-label-bold">${message}</span>
-      `;
-      
-      toastContainer.innerHTML = '';
-      toastContainer.appendChild(toast);
-      toastContainer.classList.remove('hidden');
-      
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
-        setTimeout(() => toastContainer.classList.add('hidden'), 300);
-      }, 5000);
+  function navigate(viewName) {
+    if (!viewName || !document.getElementById('view-' + viewName)) {
+      viewName = 'inscritos';
     }
+    views.forEach(v => v.classList.toggle('active', v.dataset.view === viewName));
+    navLinks.forEach(link => {
+      const isActive = link.dataset.view === viewName;
+      link.classList.toggle('bg-tertiary', isActive);
+      link.classList.toggle('text-on-tertiary-container', isActive);
+      link.classList.remove('shadow-[0_4px_0_0_#574500]');
+      if (isActive) link.classList.add('shadow-[0_4px_0_0_#574500]');
+      link.classList.toggle('text-on-primary-container', !isActive);
+      link.setAttribute('aria-current', isActive ? 'page' : 'false');
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
 
-    // Load Verified Players
-    async function loadPlayers() {
-      try {
-        const { data: players, error } = await supabase
-          .from('jugadores_verificados')
-          .select('*')
-          .order('trofeos', { ascending: false, nullsFirst: false });
-
-        if (error) throw error;
-
-        playersLoading.classList.add('hidden');
-        
-        if (!players || players.length === 0) {
-          playersEmpty.classList.remove('hidden');
-          playersGrid.classList.add('hidden');
-          playerCountSpan.textContent = '0 Confirmados';
-          return;
-        }
-
-        playersEmpty.classList.add('hidden');
-        playersGrid.classList.remove('hidden');
-        playerCountSpan.textContent = `${players.length} Confirmados`;
-
-        playersGrid.innerHTML = players.map((player, index) => {
-          // Generate deterministic colors based on tag for avatars
-          const colors = ['bg-primary', 'bg-tertiary', 'bg-secondary', 'bg-error'];
-          const colorClass = colors[player.tag.charCodeAt(0) % colors.length];
-          const initials = player.nombre.substring(0, 2).toUpperCase();
-          const isTop3 = index < 3;
-          const borderClass = isTop3 ? 'border-tertiary shadow-[0_0_15px_rgba(239,194,0,0.4)]' : 'border-black/20';
-          
-          let rankBadge = '';
-          if (index === 0) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-tertiary rounded-full border-2 border-surface flex items-center justify-center text-on-tertiary shadow-md z-10 font-label-bold text-[12px]">1</div>';
-          else if (index === 1) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-surface-variant rounded-full border-2 border-surface flex items-center justify-center text-on-surface shadow-md z-10 font-label-bold text-[12px]">2</div>';
-          else if (index === 2) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-[#cd7f32] rounded-full border-2 border-surface flex items-center justify-center text-white shadow-md z-10 font-label-bold text-[12px]">3</div>';
-
-          return `
-            <div class="bg-surface rounded-xl p-4 border-2 ${borderClass} shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex flex-col gap-3 relative hover:-translate-y-1 hover:shadow-[0_6px_0_0_rgba(0,0,0,0.3)] transition-all duration-200">
-              ${rankBadge}
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl ${colorClass} flex items-center justify-center text-surface-container-lowest font-headline-md text-headline-md shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)] border-2 border-surface-container-lowest">
-                  ${initials}
-                </div>
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-label-bold text-label-bold text-on-surface truncate" title="${player.nombre}">${player.nombre}</h3>
-                  <p class="font-body-md text-[12px] text-outline font-mono mt-1 uppercase">${player.tag}</p>
-                </div>
-              </div>
-              ${player.trofeos ? `
-              <div class="bg-surface-container-highest rounded-lg px-3 py-2 flex items-center justify-between border border-outline-variant shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]">
-                <span class="text-[12px] font-label-bold text-on-surface-variant uppercase">Trofeos</span>
-                <div class="flex items-center gap-1 text-tertiary">
-                  <span class="font-headline-md text-headline-md text-[16px]">${player.trofeos}</span>
-                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">trophy</span>
-                </div>
-              </div>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-
-      } catch (error) {
-        console.error('Error loading players:', error);
-        playersLoading.innerHTML = `
-          <span class="material-symbols-outlined text-[48px] text-error">error</span>
-          <p class="font-label-bold text-error uppercase">Error al cargar datos</p>
-        `;
-      }
+    // Carga perezosa: sólo pide datos de admin cuando entras a esa vista
+    if (viewName === 'admin' && document.getElementById('admin-dashboard').classList.contains('opacity-20') === false) {
+      // ya logueado, refresca
     }
+  }
 
-    // Handle Registration Submit
-    form.addEventListener('submit', async (e) => {
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
       e.preventDefault();
-      
-      const nombre = nameInput.value.trim();
-      let tag = tagInput.value.trim().toUpperCase();
-      
-      if (!tag.startsWith('#')) {
-        tag = '#' + tag;
-      }
+      const v = link.dataset.view;
+      window.location.hash = v;
+      navigate(v);
+    });
+  });
 
-      if (!nombre || !tag) {
-        showToast('Por favor completa todos los campos', 'error');
+  window.addEventListener('hashchange', () => {
+    navigate(window.location.hash.replace('#', ''));
+  });
+
+  // Vista inicial según el hash actual
+  navigate(window.location.hash.replace('#', '') || 'inscritos');
+
+  /* ============================================================
+     SUPABASE + BACKEND CONFIG (compartido por todas las vistas)
+     ============================================================ */
+  const supabaseUrl = 'https://buormvifztmeanauokmg.supabase.co';
+  const supabaseKey = 'sb_publishable_OxIdb1bpWolcgM-_fqZ0BA_0zq9mFpa';
+  const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+  const backendUrl = 'https://torneo-coecys.duckdns.org';
+
+  /* ============================================================
+     VISTA: INSCRITOS — formulario + lista de jugadores verificados
+     ============================================================ */
+  const form = document.getElementById('registration-form');
+  const nameInput = document.getElementById('regName');
+  const tagInput = document.getElementById('regTag');
+  const submitBtn = document.getElementById('regBtn');
+  const toastContainer = document.getElementById('toast-container');
+  const playersGrid = document.getElementById('players-grid');
+  const playersLoading = document.getElementById('players-loading');
+  const playersEmpty = document.getElementById('players-empty');
+  const playerCountSpan = document.getElementById('player-count');
+
+  function showToast(message, type = 'success') {
+    const bgColor = type === 'success' ? 'bg-secondary-container' : 'bg-error-container';
+    const textColor = type === 'success' ? 'text-on-secondary-container' : 'text-on-error-container';
+    const icon = type === 'success' ? 'check_circle' : 'error';
+    const borderColor = type === 'success' ? 'border-on-secondary-fixed' : 'border-error';
+
+    const toast = document.createElement('div');
+    toast.className = `flex items-center gap-3 p-4 rounded-xl ${bgColor} ${textColor} border-2 ${borderColor} shadow-[0_4px_0_0_rgba(0,0,0,0.3)] animate-[slideIn_0.3s_ease-out]`;
+    toast.innerHTML = `<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">${icon}</span><span class="font-label-bold text-label-bold">${message}</span>`;
+
+    toastContainer.innerHTML = '';
+    toastContainer.appendChild(toast);
+    toastContainer.classList.remove('hidden');
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+      setTimeout(() => toastContainer.classList.add('hidden'), 300);
+    }, 5000);
+  }
+
+  async function loadPlayers() {
+    try {
+      const { data: players, error } = await supabase
+        .from('jugadores_verificados')
+        .select('*')
+        .order('trophies', { ascending: false, nullsFirst: false });
+
+      if (error) throw error;
+
+      playersLoading.classList.add('hidden');
+
+      if (!players || players.length === 0) {
+        playersEmpty.classList.remove('hidden');
+        playersGrid.classList.add('hidden');
+        playerCountSpan.textContent = '0 Confirmados';
         return;
       }
 
-      // Visual loading state
-      const originalBtnText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> <span>Enviando...</span>';
-      submitBtn.disabled = true;
-      submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+      playersEmpty.classList.add('hidden');
+      playersGrid.classList.remove('hidden');
+      playerCountSpan.textContent = `${players.length} Confirmados`;
 
-      try {
-        // As per source code intent, we submit to 'inscripciones' table via API
-        // NOTE: The user prompt mentioned the backend URL handles this, but usually registrations might go direct to Supabase first if no API endpoint was specified for creation.
-        // Assuming duckdns backend API handles the creation to avoid exposing write keys, based on "manage pending registrations (from 'inscripciones' table via the duckdns backend API)".
-        // Wait, standard supabase client can insert if RLS allows. Let's try direct insert first as it's common, or fallback to a fetch.
-        // The prompt says "manage pending registrations... via the duckdns backend API", implying admin is API based.
-        // We'll insert directly to Supabase as anon key is provided.
-        
-        const { error } = await supabase
-          .from('inscripciones')
-          .insert([{ nombre: nombre, tag: tag, estado: 'pendiente' }]);
+      playersGrid.innerHTML = players.map((player, index) => {
+        const colors = ['bg-primary', 'bg-tertiary', 'bg-secondary', 'bg-error'];
+        const colorClass = colors[player.tag.charCodeAt(0) % colors.length];
+        const initials = player.name.substring(0, 2).toUpperCase();
+        const isTop3 = index < 3;
+        const borderClass = isTop3 ? 'border-tertiary shadow-[0_0_15px_rgba(239,194,0,0.4)]' : 'border-black/20';
 
-        if (error) {
-          // Handle specific unique constraint errors if needed
-          if (error.code === '23505') {
-            throw new Error('Este tag ya está registrado');
-          }
-          throw error;
-        }
+        let rankBadge = '';
+        if (index === 0) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-tertiary rounded-full border-2 border-surface flex items-center justify-center text-on-tertiary shadow-md z-10 font-label-bold text-[12px]">1</div>';
+        else if (index === 1) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-surface-variant rounded-full border-2 border-surface flex items-center justify-center text-on-surface shadow-md z-10 font-label-bold text-[12px]">2</div>';
+        else if (index === 2) rankBadge = '<div class="absolute -top-3 -right-3 w-8 h-8 bg-[#cd7f32] rounded-full border-2 border-surface flex items-center justify-center text-white shadow-md z-10 font-label-bold text-[12px]">3</div>';
 
-        showToast('¡Inscripción enviada! Espera a ser aprobado.', 'success');
-        form.reset();
-        
-      } catch (error) {
-        console.error('Registration error:', error);
-        showToast(error.message || 'Error al enviar inscripción', 'error');
-      } finally {
-        submitBtn.innerHTML = originalBtnText;
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+        return `
+          <div class="bg-surface rounded-xl p-4 border-2 ${borderClass} shadow-[0_4px_0_0_rgba(0,0,0,0.3)] flex flex-col gap-3 relative hover:-translate-y-1 hover:shadow-[0_6px_0_0_rgba(0,0,0,0.3)] transition-all duration-200">
+            ${rankBadge}
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl ${colorClass} flex items-center justify-center text-surface-container-lowest font-headline-md text-headline-md shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)] border-2 border-surface-container-lowest">${initials}</div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-label-bold text-label-bold text-on-surface truncate" title="${player.name}">${player.name}</h3>
+                <p class="font-body-md text-[12px] text-outline font-mono mt-1 uppercase">${player.tag}</p>
+              </div>
+            </div>
+            ${player.trophies ? `
+            <div class="bg-surface-container-highest rounded-lg px-3 py-2 flex items-center justify-between border border-outline-variant shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]">
+              <span class="text-[12px] font-label-bold text-on-surface-variant uppercase">Trofeos</span>
+              <div class="flex items-center gap-1 text-tertiary">
+                <span class="font-headline-md text-headline-md text-[16px]">${player.trophies}</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">trophy</span>
+              </div>
+            </div>` : ''}
+          </div>`;
+      }).join('');
+
+    } catch (error) {
+      console.error('Error loading players:', error);
+      playersLoading.classList.remove('hidden');
+      playersLoading.innerHTML = `<span class="material-symbols-outlined text-[48px] text-error">error</span><p class="font-label-bold text-error uppercase">Error al cargar datos</p>`;
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nombre = nameInput.value.trim();
+    let tag = tagInput.value.trim().toUpperCase();
+    if (!tag.startsWith('#')) tag = '#' + tag;
+
+    if (!nombre || !tag) {
+      showToast('Por favor completa todos los campos', 'error');
+      return;
+    }
+
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> <span>Enviando...</span>';
+    submitBtn.disabled = true;
+    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+    try {
+      const { error } = await supabase
+        .from('inscripciones')
+        .insert([{ name: nombre, tag: tag }]);
+      // Nota: 'procesado' y 'pagado' deben tener default=false en la tabla.
+      // El backend (/api/aprobar/:id) filtra por procesado=false y lee inscripcion.name,
+      // así que estas columnas deben existir con esos nombres exactos en Supabase.
+
+      if (error) {
+        if (error.code === '23505') throw new Error('Este tag ya está registrado');
+        throw error;
       }
+
+      showToast('¡Inscripción enviada! Espera a ser aprobado.', 'success');
+      form.reset();
+
+    } catch (error) {
+      console.error('Registration error:', error);
+      showToast(error.message || 'Error al enviar inscripción', 'error');
+    } finally {
+      submitBtn.innerHTML = originalBtnText;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+    }
+  });
+
+  loadPlayers();
+
+  supabase.channel('public:jugadores_verificados')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'jugadores_verificados' }, () => loadPlayers())
+    .subscribe();
+
+  /* ============================================================
+     VISTA: ADMIN — login + gestión de solicitudes pendientes
+     Conectado a tu backend real (torneo-coecys.duckdns.org):
+       GET    /api/inscripciones      -> lista pendientes
+       DELETE /api/inscripciones/:id  -> rechaza
+       POST   /api/aprobar/:id        -> aprueba (consulta API CR + mueve a jugadores_verificados)
+     Todas las peticiones llevan el header x-admin-token.
+     ============================================================ */
+  let adminToken = '';
+  let pendingRequests = [];
+
+  function timeAgo(isoDate) {
+    const diffMs = Date.now() - new Date(isoDate).getTime();
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 1) return 'Justo ahora';
+    if (mins < 60) return `Hace ${mins} min`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `Hace ${hours} h`;
+    return `Hace ${Math.floor(hours / 24)} d`;
+  }
+
+  window.loginAdmin = async function () {
+    const tokenInput = document.getElementById('admin-token');
+    const token = tokenInput.value.trim();
+    const errorMsg = document.getElementById('auth-error');
+    errorMsg.classList.add('hidden');
+    tokenInput.classList.remove('ring-2', 'ring-error');
+
+    if (!token) return;
+
+    try {
+      const res = await fetch(`${backendUrl}/api/inscripciones`, {
+        headers: { 'x-admin-token': token }
+      });
+
+      if (res.status === 401) {
+        errorMsg.classList.remove('hidden');
+        tokenInput.classList.add('ring-2', 'ring-error');
+        return;
+      }
+      if (!res.ok) throw new Error(`Error del servidor (${res.status})`);
+
+      adminToken = token;
+      pendingRequests = await res.json();
+
+      document.getElementById('admin-auth').classList.add('hidden');
+      const dash = document.getElementById('admin-dashboard');
+      dash.classList.remove('opacity-20', 'pointer-events-none');
+      dash.classList.add('opacity-100');
+      renderCards();
+    } catch (err) {
+      console.error('Error de login admin:', err);
+      errorMsg.textContent = 'No se pudo conectar con el servidor. Intenta de nuevo.';
+      errorMsg.classList.remove('hidden');
+    }
+  };
+
+  window.logoutAdmin = function () {
+    adminToken = '';
+    document.getElementById('admin-token').value = '';
+    document.getElementById('admin-auth').classList.remove('hidden');
+    const dash = document.getElementById('admin-dashboard');
+    dash.classList.add('opacity-20', 'pointer-events-none');
+    dash.classList.remove('opacity-100');
+  };
+
+  function renderCards() {
+    const grid = document.getElementById('requests-grid');
+    const emptyState = document.getElementById('empty-state');
+
+    grid.innerHTML = '';
+
+    if (pendingRequests.length === 0) {
+      grid.classList.add('hidden');
+      emptyState.classList.remove('hidden');
+      document.getElementById('stat-pending').innerText = 0;
+      return;
+    }
+
+    grid.classList.remove('hidden');
+    emptyState.classList.add('hidden');
+
+    pendingRequests.forEach(req => {
+      const card = document.createElement('div');
+      card.className = "bg-surface-container border-4 border-black/40 rounded-2xl overflow-hidden shadow-[0_6px_0_0_rgba(0,0,0,0.5)] flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_0_0_rgba(0,0,0,0.5)]";
+      card.id = `card-${req.id}`;
+
+      card.innerHTML = `
+        <div class="bg-surface-container-highest p-4 border-b-4 border-black/40 flex justify-between items-start">
+          <div class="flex flex-col">
+            <h3 class="font-headline-md text-on-surface truncate" style="max-width: 200px;">${req.name}</h3>
+            <span class="font-label-bold text-tertiary bg-black/30 px-2 py-1 rounded-md w-fit mt-1 shadow-inner tracking-widest">${req.tag}</span>
+          </div>
+          <div class="w-12 h-12 bg-primary-container rounded-xl border-2 border-black/40 shadow-inner flex items-center justify-center shrink-0">
+             <span class="material-symbols-outlined text-white text-[24px]">swords</span>
+          </div>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]">schedule</span>
+            <span class="font-body-md text-sm">${timeAgo(req.created_at)}</span>
+          </div>
+          <div class="flex gap-2 mt-auto w-full">
+            <button onclick="handleAction('${req.id}', 'approve')" class="push-button flex-1 bg-primary text-on-primary border-4 border-black/40 rounded-xl py-2 font-label-bold uppercase shadow-[0_4px_0_0_rgba(0,0,0,0.5)] hover:bg-primary-fixed transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[18px]">check_circle</span> Aceptar
+            </button>
+            <button onclick="handleAction('${req.id}', 'reject')" class="push-button w-14 bg-error-container text-on-error-container border-4 border-black/40 rounded-xl py-2 font-label-bold shadow-[0_4px_0_0_rgba(0,0,0,0.5)] hover:bg-error transition-colors flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
     });
 
-    // Initial Load
-    loadPlayers();
-    
-    // Set up realtime subscription to update players list automatically
-    const channel = supabase.channel('public:jugadores_verificados')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'jugadores_verificados' }, payload => {
-        console.log('Player update received!', payload);
-        loadPlayers(); // Simple reload on any change
-      })
-      .subscribe();
-      
-    // Add custom animation styles dynamically needed for the UI
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes slideIn {
-        from { transform: translateY(-10px); opacity: 0; }
-        to { transform: translateY(0); opacity: 1; }
-      }
-    `;
-    document.head.appendChild(style);
-  });
-</script></main><footer class="w-full bg-surface-container-lowest border-t-4 border-black/20 py-stack-lg"><div class="max-w-7xl mx-auto px-container-margin flex flex-col items-center gap-stack-md"><div class="flex items-center gap-base opacity-60"><img alt="Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD871OvKnoN4OatwXRwn5AvJU615sxFKtyKytI6ItG2n6ShKjvthnigkecsUCB-4CrdkYd2maggEnIdQvdCZBVQ8lQyH49sdP18XMs0AotYiE_Cgy8bL60aAhcaSAxgogKoHq88MHsC1oB1HZWH73g1BrOedRFyHWXg8CSeOGu56V4x1bcYTdSo-eZ8fPxf-pn5A6BI-FgvarfL_hPT-v1C4GwXCPO1doqNKzNd3i9b860PS42qSdltKsQlo184ALubgw"><span class="font-label-bold text-on-surface">CLASH ROYALE TOURNAMENT</span></div><p class="text-body-md text-on-surface-variant text-center max-w-2xl">This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see Supercell’s Fan Content Policy.</p><div class="flex gap-stack-md text-on-surface-variant"><span class="material-symbols-outlined hover:text-tertiary cursor-pointer">trophy</span><span class="material-symbols-outlined hover:text-tertiary cursor-pointer">swords</span><span class="material-symbols-outlined hover:text-tertiary cursor-pointer">shield</span></div></div></footer>
+    document.getElementById('stat-pending').innerText = pendingRequests.length;
+  }
 
-</body></html>
+  window.fetchPendingRequests = async function () {
+    if (!adminToken) return;
+    const grid = document.getElementById('requests-grid');
+    const loading = document.getElementById('loading-state');
+    const emptyState = document.getElementById('empty-state');
+
+    grid.classList.add('hidden');
+    emptyState.classList.add('hidden');
+    loading.classList.remove('hidden');
+
+    try {
+      const res = await fetch(`${backendUrl}/api/inscripciones`, {
+        headers: { 'x-admin-token': adminToken }
+      });
+      if (res.status === 401) { logoutAdmin(); return; }
+      if (!res.ok) throw new Error(`Error del servidor (${res.status})`);
+      pendingRequests = await res.json();
+    } catch (err) {
+      console.error('Error al refrescar solicitudes:', err);
+      showToast('No se pudieron cargar las solicitudes', 'error');
+    } finally {
+      loading.classList.add('hidden');
+      renderCards();
+    }
+  };
+
+  window.handleAction = async function (id, actionType) {
+    const cardElement = document.getElementById(`card-${id}`);
+    cardElement.style.pointerEvents = 'none';
+    cardElement.style.opacity = '0.5';
+
+    try {
+      let res;
+      if (actionType === 'approve') {
+        res = await fetch(`${backendUrl}/api/aprobar/${id}`, {
+          method: 'POST',
+          headers: { 'x-admin-token': adminToken }
+        });
+      } else {
+        res = await fetch(`${backendUrl}/api/inscripciones/${id}`, {
+          method: 'DELETE',
+          headers: { 'x-admin-token': adminToken }
+        });
+      }
+
+      if (res.status === 401) { logoutAdmin(); return; }
+
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(body.error || `Error del servidor (${res.status})`);
+      }
+
+      pendingRequests = pendingRequests.filter(r => r.id !== id);
+
+      if (actionType === 'approve') {
+        showToast('Jugador aprobado y verificado', 'success');
+        const currentVerified = parseInt(document.getElementById('stat-verified').innerText || '0');
+        document.getElementById('stat-verified').innerText = currentVerified + 1;
+      } else {
+        showToast('Solicitud rechazada', 'success');
+      }
+
+      cardElement.style.transform = 'scale(0.9)';
+      cardElement.style.opacity = '0';
+      setTimeout(() => renderCards(), 200);
+    } catch (err) {
+      console.error('Error al procesar solicitud:', err);
+      showToast(err.message || 'Error al procesar la solicitud', 'error');
+      cardElement.style.pointerEvents = 'auto';
+      cardElement.style.opacity = '1';
+    }
+  };
+
+  document.getElementById('admin-token').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') loginAdmin();
+  });
+
+  /* ============================================================
+     VISTA: EN VIVO — auto scroll del chat
+     ============================================================ */
+  const chatContainer = document.getElementById('chat-container');
+  if (chatContainer) chatContainer.scrollTop = chatContainer.scrollHeight;
+
+  /* ============================================================
+     VISTA: VOTAR — interacción de voto (mock local por ahora)
+     ============================================================ */
+  document.querySelectorAll('.vote-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('[data-candidate]');
+      const name = card.dataset.candidate;
+      showToast(`¡Voto registrado para ${name}!`, 'success');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      btn.textContent = 'Votado ✓';
+      // TODO: conectar a Supabase (tabla "votos") o al backend duckdns
+    });
+  });
+
+});
+</script>
+</body>
+</html>
