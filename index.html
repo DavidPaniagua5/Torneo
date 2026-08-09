@@ -151,7 +151,7 @@ tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":
 <span class="bg-tertiary text-on-tertiary-fixed font-label-bold text-label-bold px-3 py-1 rounded-full border-2 border-black shadow-[0_2px_0_0_#000]">TORNEO ESTELAR</span>
 </div>
 <div class="w-full aspect-video bg-black relative">
-<iframe id="twitch-player" src="https://player.twitch.tv/?channel=monstercat&parent=davidpaniagua5.github.io&muted=true" height="100%" width="100%" allowfullscreen frameborder="0"></iframe>
+<iframe id="twitch-player" src="https://player.twitch.tv/?channel=Jelty&parent=davidpaniagua5.github.io&muted=true" height="100%" width="100%" allowfullscreen frameborder="0"></iframe>
 </div>
 <div class="bg-surface-container p-4 flex items-center justify-between border-t-4 border-black/20">
 <div class="flex items-center gap-4">
@@ -414,11 +414,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ============================================================
      SUPABASE + BACKEND CONFIG (compartido por todas las vistas)
+     Si el CDN de Supabase falla o tarda en cargar, esto NO debe
+     romper el resto de la página (Admin, Votar, router). Se
+     encapsula en try/catch y 'supabase' queda null si falla.
      ============================================================ */
   const supabaseUrl = 'https://buormvifztmeanauokmg.supabase.co';
   const supabaseKey = 'sb_publishable_OxIdb1bpWolcgM-_fqZ0BA_0zq9mFpa';
-  const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
   const backendUrl = 'https://torneo-coecys.duckdns.org';
+  let supabase = null;
+  try {
+    if (typeof window.supabase === 'undefined') {
+      throw new Error('El script de Supabase (CDN) no cargó a tiempo.');
+    }
+    supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+  } catch (err) {
+    console.error('No se pudo inicializar Supabase:', err.message);
+  }
 
   /* ============================================================
      VISTA: INSCRITOS — formulario + lista de jugadores verificados
@@ -454,6 +465,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function loadPlayers() {
+    if (!supabase) {
+      playersLoading.classList.remove('hidden');
+      playersLoading.innerHTML = `<span class="material-symbols-outlined text-[48px] text-error">error</span><p class="font-label-bold text-error uppercase">No se pudo conectar con la base de datos</p>`;
+      return;
+    }
     try {
       const { data: players, error } = await supabase
         .from('jugadores_verificados')
@@ -527,6 +543,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    if (!supabase) {
+      showToast('No se pudo conectar con la base de datos. Recarga la página.', 'error');
+      return;
+    }
+
     const originalBtnText = submitBtn.innerHTML;
     submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> <span>Enviando...</span>';
     submitBtn.disabled = true;
@@ -560,9 +581,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   loadPlayers();
 
-  supabase.channel('public:jugadores_verificados')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'jugadores_verificados' }, () => loadPlayers())
-    .subscribe();
+  if (supabase) {
+    supabase.channel('public:jugadores_verificados')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'jugadores_verificados' }, () => loadPlayers())
+      .subscribe();
+  }
 
   /* ============================================================
      VISTA: ADMIN — login + gestión de solicitudes pendientes
